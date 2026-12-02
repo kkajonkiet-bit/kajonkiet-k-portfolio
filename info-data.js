@@ -26,7 +26,7 @@ const INFO = {
         // the introduction is a paragraph instead of entries
         intro: {
           heading: "",
-          text: "My name is Kajonkiet Khamsuk. I am a designer interested in subtle and poetic forms of visual communication. My practice begins with observing, collecting, and exploring the contexts, meanings and relationships between images, materials, and information. Through printed matters, publications, photography, and curatorial practices, I bring these elements together to reveal and extend the stories they hold. I am interested in how their arrangement and interaction can create new meanings and ways of seeing.",
+          text: "My name is Kajonkiet Khamsuk. I am a designer interested in subtle and poetic forms of visual communication. My practice begins with observing, collecting, and exploring the contexts, meanings and relationships between images, materials, and information. Through printed matter, publications, photography, and curatorial practices, I bring these elements together to reveal and extend the stories they hold. I am interested in how their arrangement and interaction can create new meanings and ways of seeing.",
           // its own paragraph under the introduction, on the website only (not in the CV)
           invite: "If you are interested in collaborating or commissioning, you can contact me directly through the options below. See you along the way.",
         },
@@ -49,15 +49,15 @@ const INFO = {
           {
             label: "Previous",
             heading: "Kajonkietsuksa School",
-            venue: "English Programme,\n(Phuket, Thailand)",
+            venue: "English Programme\n(Phuket, Thailand)",
           },
         ],
       },
       {
         label: "Scopes",
         entries: [
-          { label: "Across", lines: ["Creative / Art Direction", "Printed Matters", "Publication Design","Graphic Design", "Display Design"] },
-          { label: "Software", lines: ["Adobe Illustrator", "Adobe Indesign", "Adobe Photoshop", "Touch Designer", "Hands-on Skills"] },
+          { label: "Across", lines: ["Creative / Art Direction", "Printed Matter", "Publication Design","Graphic Design", "Display Design"] },
+          { label: "Software", lines: ["Adobe Illustrator", "Adobe InDesign", "Adobe Photoshop", "TouchDesigner", "Hands-on Skills"] },
           { label: "Languages", lines: ["ENG (IELTS: 7.5)", "TH (Native)"] },
         ],
       },
@@ -89,7 +89,7 @@ const INFO = {
             text: ["*Event Management Team*, Reimagine Khon Performance Stage"],
           },
           {
-            heading: "Diage Festival, (electronic music festival)",
+            heading: "Diage Festival (electronic music festival)",
             venue: "at Cloud 11, Bangkok",
             text: ["*Visual design* for two DJ stages ([S.U.P](diage-sup), [Civic Boys](diage-civic-boys))"],
           },
@@ -99,7 +99,7 @@ const INFO = {
             text: ["*Exhibited* and *published* [Passage of Ruamsarn](passage-of-ruamsarn)"],
           },
           {
-            heading: "Community Design Project, (Bangkok Noi)",
+            heading: "Community Design Project (Bangkok Noi)",
             venue: "at Baan Nang Sukanya Itsarangkura na Ayutthaya Library, Bangkok",
             text: [
               "*Field research* and *community engagement*",
@@ -107,17 +107,17 @@ const INFO = {
             ],
           },
           {
-            heading: "Route of Roots, (Exhibition)",
+            heading: "Route of Roots (Exhibition)",
             venue: "at Living Plant Museum, Chulalongkorn University",
             text: ["*Exhibited* [Prélude pour une Canopée No.3](prelude-pour-une-canopee)"],
           },
           {
-            heading: "Graphic Unfolds, (Exhibition)",
+            heading: "Graphic Unfolds (Exhibition)",
             venue: "at Design Center, Lert Urasayanandana Building, Chulalongkorn University",
             text: ["*Head of Space Design & Exhibitor*"],
           },
           {
-            heading: "Bio / rama, (Exhibition)",
+            heading: "Bio / rama (Exhibition)",
             venue: "at Lert Urasayanandana Building, Chulalongkorn University",
             text: ["*Exhibited* [A Cave Within a Cave](a-cave-within-a-cave)"],
           },
@@ -127,7 +127,7 @@ const INFO = {
         label: "2025",
         entries: [
           {
-            heading: "Chula Glocal Cultural Innovation: Japan Exchange 2025, (Award)",
+            heading: "Chula Glocal Cultural Innovation: Japan Exchange 2025 (Award)",
             venue: "at Chulalongkorn University",
             text: ["*Final selection*, Signature Product category, for [Maa-la](maa-la)"],
           },
@@ -144,7 +144,7 @@ const INFO = {
           {
             heading: "คอมดี ทะลุจอ",
             venue: "at Design Center, Lert Urasayanandana Building, Chulalongkorn University",
-            text: ["*Exhibitor*, Commde 16 Prepcourse Exhibition"],
+            text: ["*Exhibitor*, CommDe 16 Prepcourse Exhibition"],
           },
         ],
       },

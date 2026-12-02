@@ -13,6 +13,7 @@
 //              (credits / collaborators, where it was exhibited)
 //  images      src = path to the photo ("" shows the grey placeholder)
 //              size = "full" (whole column width) or "half" (two side by side)
+//              or a video: { video: "assets/works/…/video.mp4", poster: "…jpg", size: "full" }
 //              caption = small text under the photo when it is opened large
 //              space: true = extra room under this photo (sets it apart from the rest)
 //              mat: "black" = black backdrop around the photo (for book spreads)
@@ -27,13 +28,6 @@
 // the filter in the "Works" dropdown, in this order
 const CATEGORIES = ["Printed Matters", "Visual Design", "Display Design", "Collaborated Projects"];
 
-// placeholder gallery until the photos are curated
-const PLACEHOLDER_IMAGES = [
-  { src: "", alt: "", size: "full" },
-  { src: "", alt: "", size: "half" },
-  { src: "", alt: "", size: "half" },
-];
-
 const WORKS = [
   {
     slug: "weightless-moments",
@@ -43,9 +37,9 @@ const WORKS = [
     details: "Publication Design",
     intro: "A publication exploring the sensation of freedom through moments in which the body defies gravity, detaching itself from the ground that typically defines its presence.",
     concept: "Sourced from public domain photography, the images are carefully selected and sequenced to reconstruct a visual narrative. The project explores curatorial decisions, image sequencing, and the translation of digital compositions into a physical publication through print and material production.",
-    reflect: "On this project I trained myself in curating photographs into a meaningful order, along with what to consider during the production process of making one publication.",
+    reflect: "On this project, I trained myself to curate photographs into a meaningful order and learned what to consider when producing a publication.",
     notes: [
-      "Under an elective publication course constructed by Pianpian He",
+      "Part of an elective publication course led by Pianpian He",
     ],
     images: [
       { src: "assets/works/weightless-moments/01.jpg", alt: "The closed publication with W M on its dark grey cover and a small floating figure", size: "full" },
@@ -74,6 +68,7 @@ const WORKS = [
     ],
     images: [
       { src: "assets/works/a-cave-within-a-cave/02.jpg", alt: "Two black thorn sculptures rising from a plinth on a metal mesh base", size: "half" },
+      { video: "assets/works/a-cave-within-a-cave/video.mp4", poster: "assets/works/a-cave-within-a-cave/video-poster.jpg", alt: "Video of the installation: the thorns and their gold strands up close", size: "full" },
       { src: "assets/works/a-cave-within-a-cave/03.jpg", alt: "Close-up of a thorn with its opened side showing gold strands inside", size: "half" },
       { src: "assets/works/a-cave-within-a-cave/01.jpg", alt: "Overhead view of the installation: black thorns on plywood plinths, with two visitors", size: "full" },
       { src: "assets/works/a-cave-within-a-cave/06.jpg", alt: "Close-up of gold strands crossing the thorn's black texture", size: "full" },
@@ -86,18 +81,19 @@ const WORKS = [
     slug: "prelude-pour-une-canopee",
     title: "Prélude pour une Canopée, No.3",
     year: 2026,
-    categories: ["Display Design"],
+    categories: ["Display Design", "Collaborated Projects"],
     details: "Site-specific Installation",
     intro: "A site-specific kinetic installation exploring the relationship between light and the vertical layers of plant life.",
     concept: "A system of small, light-reflective sculptures is distributed throughout the plant museum, their movement catching and shifting light across different heights of vegetation. The installation creates a visual rhythm that connects the surrounding plants through light and motion.",
     reflect: "",
     notes: [
-      "Collaborators: Tanruetai Luengsuree, Prada Sampatchalit",
+      "Collaborators: Tanrutai Luangsuree and Prada Sumpatchalit",
       "Exhibited in Route of Roots, Living Plant Museum, Chulalongkorn University, 2026",
     
     ],
     images: [
       { src: "assets/works/prelude-pour-une-canopee/01.jpg", alt: "Light-reflective sculptures among the plants of the Living Plant Museum, by day", size: "full" },
+      { video: "assets/works/prelude-pour-une-canopee/video.mp4", poster: "assets/works/prelude-pour-une-canopee/video-poster.jpg", alt: "Video of the installation: the reflective sculptures moving among the plants", size: "full" },
       { src: "assets/works/prelude-pour-une-canopee/02.jpg", alt: "Close-up: thin reflective rods catching light between palm leaves", size: "full" },
       { src: "assets/works/prelude-pour-une-canopee/03.jpg", alt: "Rods suspended at different heights in the canopy", size: "half" },
       { src: "assets/works/prelude-pour-une-canopee/04.jpg", alt: "The work's label among the leaves", size: "half" },
@@ -117,8 +113,8 @@ const WORKS = [
     categories: ["Collaborated Projects", "Printed Matters"],
     details: "Community Design Project / Publication",
     intro: "A publication project developed through conversations with the owners of Ruamsarn, a long-established bookstore and publisher shaped by a shared knowledge and love of books.",
-    concept: "Their stories, perspectives, and approach to book curation are reinterpreted into a series of bookmark-format printed materials, gifted to readers who purchased books at the event as a way to extend the reading experience beyond the books themselves.",
-    reflect: "My contributions included interviewing, concept development, parts of the bookmark design and collaterals.",
+    concept: "Their stories, perspectives, and approach to book curation are reinterpreted into a series of bookmark-format printed materials, gifted to readers who purchased books at the event, as a way to extend the reading experience beyond the books themselves.",
+    reflect: "My contributions included interviewing, concept development, and parts of the bookmark design and collaterals.",
     notes: [
       "Collaborators: Gulisara Touranachun, Kajonkiet Khamsuk, Pawarisa Naphanuruk, Woramet Harilertrat and Nuné Machamnean",
       "Part of Wang Burapha Design Lab, Bangkok Book District, 2nd Edition, 2026",
@@ -170,7 +166,7 @@ const WORKS = [
     categories: ["Printed Matters"],
     details: "Independent Magazine / Editorial Design",
     intro: "WROTT (What Remains on the Table) is a research-led independent annual magazine on the politics of eating. It treats the dining table not only as a place of nourishment but as a stage where history, power and social order play out: once everyone has gone, the table is left with the story of who we really are.",
-    concept: "On this issue (Issue 01, Stains) we looks at what food systems overlook or deliberately erase. It moves through three sections: a curation of four artists (Han Kang, Mona Hatoum, Hayv Kahraman and Kara Walker) who read food as a site of memory, identity and power; a constructed interview with Pierre Bourdieu on taste as a social classifier; and a photo essay on the hidden labour behind every plate.",
+    concept: "In this issue (Issue 01, Stains), we look at what food systems overlook or deliberately erase. It moves through three sections: a curation of four artists (Han Kang, Mona Hatoum, Hayv Kahraman and Kara Walker) who read food as a site of memory, identity and power; a constructed interview with Pierre Bourdieu on taste as a social classifier; and a photo essay on the hidden labour behind every plate.",
     reflect: "",
     notes: [,
     ],
@@ -186,31 +182,29 @@ const WORKS = [
     ],
   },
   {
-    // placeholder: fill in when the photos and texts are ready
     slug: "ror-loy-long-loy",
     title: "ร่องลอย ล่องลอย",
     year: 2026,
-    categories: ["Visual Design"],
-    details: "audio visual",
+    categories: ["Visual Design", "Collaborated Projects"],
+    details: "Audio-Visual",
     intro: "Originating from the Thai notions of จิตหลุด and ขวัญหาย, this project explores an existential state between the body and consciousness, where the body remains physically present while the mind loses its sense of belonging.",
     concept: "Through a sequence of forest landscapes and close-up footage of a sleeping body, the visuals construct a journey between unfamiliar surroundings and familiar bodily sensations. Moving between wandering and interruption, the imagery reflects the mind's attempt to locate itself, while the body instinctively responds to its surroundings.",
-    reflect: "The work interprets the uncertain process of a consciousness searching for its way back to the body, questioning where the self might exist when it can no longer be found within its own physical form. \n \nOn this project I took part in the concept ideation and direction, cinematography, and curated all of the footages.",
+    reflect: "The work interprets the uncertain process of a consciousness searching for its way back to the body, questioning where the self might exist when it can no longer be found within its own physical form. \n \nOn this project I took part in the concept ideation and direction, cinematography, and curated all of the footage.",
     notes: ["VJ Visuals for Jay V. — Sound Performance.", "Collaborators: Kajonkiet Khamsuk, Yachapha Serivichayaswadi, Taechathorn Mahanukul, Paponpat Pinsrisirirath, Pemika Sirirat, Pakaporn Suwannapruk, Phurichaya Saengjan, Woramet Harilertrat"],
     images: [
       { youtube: "usiaUsRjGWo", alt: "ร่องลอย ล่องลอย, VJ visuals for Jay V.'s sound performance", size: "full" },
     ],
   },
   {
-    // placeholder: fill in when the photos and texts are ready
     slug: "diage-sup",
     title: "DIAGE, S.U.P",
     year: 2026,
     categories: ["Visual Design"],
-    details: "audio-visual",
-    intro: "Visual design and Performed at Diage Festival 2026, DJ stage (for S.U.P)",
+    details: "Audio-Visual",
+    intro: "Designed and performed the visuals for the S.U.P DJ stage at Diage Festival 2026.",
     concept: "",
     reflect: "",
-    notes: ["Diage Festival 2026 - Bangkok Calling / Sat 31 Oct"],
+    notes: ["Diage Festival 2026 – Bangkok Calling, Sat 31 Oct"],
     images: [
       { src: "assets/works/diage-sup/01.jpg", alt: "Branching white projections across a dark stage under red lights", size: "full" },
       { src: "assets/works/diage-sup/02.jpg", alt: "Branching projections dimmed under red stage lights", size: "full" },
@@ -221,23 +215,21 @@ const WORKS = [
     ],
   },
   {
-    // placeholder: fill in when the photos and texts are ready
     slug: "diage-civic-boys",
     title: "DIAGE, CIVIC BOYS",
     year: 2026,
     categories: ["Visual Design"],
-    details: "audio-visual",
-    intro: "Visual design and Performed at Diage Festival 2026, DJ stage (for Civic Boys)",
+    details: "Audio-Visual",
+    intro: "Designed and performed the visuals for the Civic Boys DJ stage at Diage Festival 2026.",
     concept: "",
     reflect: "",
-    notes: ["Diage Festival 2026 - Bangkok Calling / Sun 01 Nov"],
+    notes: ["Diage Festival 2026 – Bangkok Calling, Sun 1 Nov"],
     images: [
       { src: "assets/works/diage-civic-boys/01.jpg", alt: "DIAGE stage with purple outlined shapes and red lights", size: "full" },
       { src: "assets/works/diage-civic-boys/02.jpg", alt: "DIAGE stage in red light", size: "full" },
     ],
   },
   {
-    // placeholder: fill in when the photos and texts are ready
     slug: "sp3",
     title: "SP3 Program",
     year: 2026,
@@ -245,7 +237,7 @@ const WORKS = [
     details: "Sculpture / Speculative Specimen",
     intro: "SP3 (Specimen Program 3) imagines a laboratory experiment that engineers hybrid bio-creatures for covert surveillance and defensive combat. Each specimen grows from a dominant “spine-DNA” inspired by sea urchins, hedgehogs and thorned plants, so its body is covered in spikes that act as both armour and weapon.",
     concept: "The program has three units, each specialised for a different behaviour. SP3-862 (Parasite) is plant-like: a flexible, thorned tendril that moves quickly, wraps around its host and silently takes over its movement. SP3-677 (Clams) is fungi-like: shell-like units that interlock into a spiked colony, weak alone but a living barricade together. SP3-068 (Dog) is animal-like: an armoured, eight-eyed scout on jointed legs, with a scorpion-like tail for emergencies.",
-    reflect: "The specimens are built from plastic anti-animal thorns found near Chatuchak market, bent, folded, cut and drilled, then joined with steel wire. I tried nylon string first, but its transparency softened the aggressive character of the material, so steel wire became the main connector.",
+    reflect: "The specimens are built from plastic anti-animal thorns found near Chatuchak Market, bent, folded, cut and drilled, then joined with steel wire. I tried nylon string first, but its transparency softened the aggressive character of the material, so steel wire became the main connector.",
     notes: [],
     images: [
       { src: "assets/works/sp3/01.jpg", alt: "A spiked dark wooden sculpture stretched across a table", size: "full" },
@@ -284,9 +276,9 @@ const WORKS = [
     title: "The Woody Blueprint",
     year: 2025,
     categories: ["Printed Matters"],
-    details: "Data Visualization Pamphlet",
+    details: "Data Visualisation Pamphlet",
     intro: "An infographic pamphlet inspired by my personal interest in perfumery and olfactory experiences.",
-    concept: "The publication visualizes statistics on woody fragrance notes within Thailand’s perfume and wellness industry, accompanied by introductory knowledge and practical tips on perfumery.",
+    concept: "The publication visualises statistics on woody fragrance notes within Thailand’s perfume and wellness industry, accompanied by introductory knowledge and practical tips on perfumery.",
     reflect: "",
     notes: [],
     images: [
@@ -303,9 +295,9 @@ const WORKS = [
     title: "eulm. (읆) tea atelier",
     year: 2025,
     categories: ["Printed Matters", "Visual Design"],
-    details: "Identity / Typography based practice",
+    details: "Identity / Typography-based Practice",
     intro: "A sensorial tea atelier that reimagines tea drinking as an emotional and experimental ritual.",
-    concept: "The name eulm represents a sequence of sensations throughout the tea-drinking experience, from the initial breath to the lingering aftereffect.",
+    concept: "The name eulm represents a sequence of sensations throughout the tea-drinking experience, from the initial breath to the lingering aftertaste.",
     reflect: "Developed as a self-initiated branding project, the identity explores typography through a system of collaterals designed to accompany each stage of the store experience.",
     notes: ["Tycodec, Final Project, 2025"],
     images: [
@@ -331,7 +323,7 @@ const WORKS = [
     year: 2025,
     categories: ["Printed Matters", "Visual Design"],
     details: "Poster",
-    intro: "A poster initiated from noise pollution problems in Bangkok, specifically the trend of modified motorbikes.",
+    intro: "A poster prompted by noise pollution in Bangkok, specifically the trend of modified motorbikes.",
     concept: "",
     reflect: "",
     notes: [],
@@ -361,16 +353,15 @@ const WORKS = [
     ],
   },
   {
-    // placeholder: fill in when the photos and texts are ready
     slug: "kjon-identity",
     title: "kjon",
     year: 2025,
     categories: ["Visual Design"],
-    details: "print making / blind emboss",
+    details: "Printmaking / Blind Emboss",
     intro: "Taking inspiration from the meaning of my Thai name, Kajonkiet (ขจรเกียรติ), which refers to spreading and expansion, I explore identity as something that is not confined to a single form, but continues to expand, transform, and take on different expressions.",
     concept: "Through the abstraction of Thai letterforms, I use circles as points of origin, while curves and lines extend and disperse from them. By fragmenting and rearranging these elements, I explore how different forms can emerge from a shared beginning, creating new relationships through movement, rhythm, and space.",
     reflect: "This identity reflects my understanding of self as something that is never fixed, but constantly evolving through exploration, movement, and the possibilities of expression.",
-    notes: ["Lorem ipsum dolor sit amet, consectetuer adipiscing elit"],
+    notes: [],
     images: [
       { src: "assets/works/kjon/01.jpg", alt: "A blind-embossed sheet with the abstracted Thai letterforms, held up over a rooftop", size: "full" },
     ],
@@ -381,7 +372,7 @@ const WORKS = [
     year: 2025,
     categories: ["Collaborated Projects"],
     details: "Product Design",
-    intro: "Massage in your pocket, calmness in your palm. Maa-la is a portable flower charm inspired by the beauty and delicateness of Thai flowers: a key chain that adds a graceful touch to a bag, and a mini massage tool for moments of calm on the go. Its name comes from the Thai-Pali word for “flower”.",
+    intro: "Massage in your pocket, calmness in your palm. Maa-la is a portable flower charm inspired by the beauty and delicacy of Thai flowers: a key chain that adds a graceful touch to a bag, and a mini massage tool for moments of calm on the go. Its name comes from the Thai-Pali word for “flower”.",
     concept: "The signature line has three charms, each pairing a flower's symbolism with a massage function. Bua, the lotus, stands for purity and strength and gives deep point pressure. Charmchuri, the rain tree flower, stands for gentleness and balance, for squeezing and kneading. Rak, the crown flower, stands for devotion and continuity, for long rolling strokes.",
     reflect: "Designed as a lifestyle companion for university students, busy professionals, travellers and visitors looking for a Thai keepsake, the charms are made from rubberwood and rain tree wood, hung on unused flat leather cord, and sourced and made locally.",
     notes: [
@@ -399,7 +390,7 @@ const WORKS = [
     title: "Kept Behind the Windows",
     year: 2024,
     categories: ["Visual Design"],
-    details: "Album cover / Illustration",
+    details: "Album Cover / Illustration",
     intro: "An illustrated playlist cover inspired by the experience of holding onto feelings that were never fully expressed, and memories of people who have gradually drifted out of reach.",
     concept: "Through fragmented scenes and recurring window motifs, each illustration captures a fleeting moment, like a memory recalled in fragments, preserving the emotions and words left behind long after the moment has passed.",
     reflect: "",
@@ -464,7 +455,7 @@ const WORKS = [
     details: "Visual Narrative",
     intro: "A visual narrative inspired by how unresolved problems accumulate within the mind, gradually taking shape like mould that spreads before it can be seen from the outside.",
     concept: "",
-    reflect: "I took the inspiration of how molds are visually formed. Until the outershell are visible the mold has already spreads throughout the insides",
+    reflect: "I took inspiration from how mould forms: by the time it shows on the outer shell, it has already spread throughout the inside.",
     notes: ["from my personal sketches"],
     images: [
       { src: "assets/works/rotten-from-the-inside/01.jpg", alt: "A profile silhouette filled with spreading ink blots and bursts", size:"full", fit: true, mat: "black" },

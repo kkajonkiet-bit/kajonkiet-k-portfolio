@@ -189,6 +189,18 @@ function render(work) {
       link.textContent = "Watch on YouTube \u2197";
       frame.style.aspectRatio = "";
       frame.append(box, link);
+    } else if (img.video) {
+      // a video file from the site's own folder (works-data.js: video, poster)
+      frame.classList.add("video");
+      const v = document.createElement("video");
+      v.src = img.video;
+      if (img.poster) v.poster = img.poster;
+      v.controls = v.playsInline = true;
+      v.preload = "none"; // nothing downloads until play is pressed
+      v.setAttribute("aria-label", img.alt || `${work.title} (video)`);
+      v.style.cssText = "display:block;width:100%;height:auto;background:#000";
+      frame.style.aspectRatio = "";
+      frame.append(v);
     } else if (img.src) {
       const el = document.createElement("img");
       el.src = img.src;

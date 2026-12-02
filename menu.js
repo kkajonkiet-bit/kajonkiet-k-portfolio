@@ -69,3 +69,26 @@ if (slashes && slashes.tagName === "BUTTON" && typeof FACTS !== "undefined" && F
     morph(FACTS[i]);
   });
 }
+
+// ---- phone number: a click copies it instead of starting a call ----
+// Works for every tel: link (the menu's "tel" and the number on Info).
+// The link briefly reads "copied" (or shows the number if copying is blocked).
+document.addEventListener("click", (e) => {
+  const link = e.target.closest('a[href^="tel:"]');
+  if (!link) return;
+  e.preventDefault();
+  // what gets copied: the link's data-copy, or the number in its href
+  const number = link.dataset.copy || link.getAttribute("href").slice(4);
+  const label = link.dataset.label || link.textContent;
+  link.dataset.label = label;
+  const show = (text) => {
+    link.textContent = text;
+    clearTimeout(link._reset);
+    link._reset = setTimeout(() => { link.textContent = label; }, 1600);
+  };
+  if (navigator.clipboard?.writeText) {
+    navigator.clipboard.writeText(number).then(() => show("copied"), () => show(number));
+  } else {
+    show(number); // older browsers: at least show the number to copy by hand
+  }
+});
