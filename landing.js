@@ -39,33 +39,69 @@ const slides = FEATURED.map((f) => {
 let current = 0;
 let timer = null;
 let hovering = false;
+let captionTimer = null;
+const SHIFT = 28;
 
-function show(i) {
-  current = (i + slides.length) % slides.length;
-  slides.forEach((s, k) => s.img.classList.toggle("is-current", k === current));
-  const s = slides[current];
-  const href = `works.html#${s.slug}`;
+function setCaption(sl) {
+  const href = `works.html#${sl.slug}`;
   stage.href = titleEl.href = href;
-  stage.setAttribute("aria-label", `Open ${s.title}`);
-  titleEl.textContent = s.title;
-  detailsEl.textContent = s.details;
+  stage.setAttribute("aria-label", `Open ${sl.title}`);
+  titleEl.textContent = sl.title;
+  detailsEl.textContent = sl.details;
+}
+
+function show(i, dir = 1, animate = true) {
+  const prev = slides[current];
+  current = (i + slides.length) % slides.length;
+  const next = slides[current];
+  const caption = titleEl.parentElement;
+
+  if (!animate || reduceMotion || prev === next) {
+    slides.forEach((sl) => {
+      sl.img.classList.toggle("is-current", sl === next);
+      sl.img.style.translate = "0 0";
+    });
+    setCaption(next);
+    return;
+  }
+
+  next.img.style.transition = "none";
+  next.img.style.translate = `${dir * SHIFT}px 0`;
+  void next.img.offsetWidth;
+  next.img.style.transition = "";
+  next.img.style.translate = "0 0";
+  next.img.classList.add("is-current");
+
+  prev.img.classList.remove("is-current");
+  prev.img.style.translate = `${-dir * SHIFT}px 0`;
+
+  clearTimeout(captionTimer);
+  caption.classList.remove("is-in");
+  caption.classList.add("is-out");
+  captionTimer = setTimeout(() => {
+    setCaption(next);
+    caption.classList.remove("is-out");
+    caption.classList.add("is-in");
+    void caption.offsetWidth;
+    caption.classList.remove("is-in");
+  }, 450);
 }
 
 function start() {
   stop();
-  if (!reduceMotion && !hovering) timer = setInterval(() => show(current + 1), INTERVAL);
+  if (!reduceMotion && !hovering) timer = setInterval(() => show(current + 1, 1), INTERVAL);
 }
 function stop() { clearInterval(timer); timer = null; }
 
-prevBtn.addEventListener("click", () => { show(current - 1); start(); });
-nextBtn.addEventListener("click", () => { show(current + 1); start(); });
+prevBtn.addEventListener("click", () => { show(current - 1, -1); start(); });
+nextBtn.addEventListener("click", () => { show(current + 1, 1); start(); });
 
 feature.addEventListener("pointerenter", (e) => { if (e.pointerType === "mouse") { hovering = true; stop(); } });
 feature.addEventListener("pointerleave", () => { hovering = false; start(); });
 
 feature.addEventListener("keydown", (e) => {
-  if (e.key === "ArrowLeft") { show(current - 1); start(); }
-  if (e.key === "ArrowRight") { show(current + 1); start(); }
+  if (e.key === "ArrowLeft") { show(current - 1, -1); start(); }
+  if (e.key === "ArrowRight") { show(current + 1, 1); start(); }
 });
 
 let touchX = null;
@@ -77,7 +113,7 @@ stage.addEventListener("touchend", (e) => {
   touchX = null;
   if (Math.abs(dx) > 40) {
     swiped = true;
-    show(current + (dx < 0 ? 1 : -1));
+    show(current + (dx < 0 ? 1 : -1), dx < 0 ? 1 : -1);
     start();
   }
 });
@@ -85,5 +121,25 @@ stage.addEventListener("click", (e) => { if (swiped) { e.preventDefault(); swipe
 
 document.addEventListener("visibilitychange", () => (document.hidden ? stop() : start()));
 
-show(0);
-start();
+show(0, 1, false);
+
+const intro = document.getElementById("intro");
+function endIntro() {
+  if (!document.documentElement.classList.contains("show-intro")) return;
+  try { sessionStorage.setItem("introSeen", "1"); } catch (e) {}
+  intro.classList.add("is-done");
+  setTimeout(() => {
+    document.documentElement.classList.remove("show-intro");
+    intro.classList.remove("is-done", "is-visible");
+    start();
+  }, reduceMotion ? 0 : 1000);
+}
+if (intro && document.documentElement.classList.contains("show-intro")) {
+  if (/[?&]intro\b/.test(location.search)) history.replaceState(null, "", location.pathname);
+  requestAnimationFrame(() => requestAnimationFrame(() => intro.classList.add("is-visible")));
+  const hold = setTimeout(endIntro, reduceMotion ? 1500 : 3800);
+  intro.addEventListener("click", () => { clearTimeout(hold); endIntro(); });
+  document.addEventListener("keydown", () => { clearTimeout(hold); endIntro(); }, { once: true });
+} else {
+  start();
+}

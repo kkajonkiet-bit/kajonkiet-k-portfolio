@@ -9,8 +9,25 @@
   <link rel="apple-touch-icon" href="assets/icon/apple-touch-icon.png">
   <link rel="stylesheet" href="https://use.typekit.net/rfq2vyh.css">
   <link rel="stylesheet" href="style.css">
+  <script>
+    (function () {
+      var replay = /[?&]intro\b/.test(location.search);
+      var seen = false;
+      try { seen = sessionStorage.getItem("introSeen") === "1"; } catch (e) {}
+      if (replay || !seen) document.documentElement.classList.add("show-intro");
+    })();
+  </script>
 </head>
 <body>
+  <div class="intro" id="intro" aria-hidden="true">
+    <div class="intro-cover">
+      <p class="intro-thai">ขจรเกียรติ ขำสุข</p>
+      <p class="intro-soft">Kajonkiet Khamsuk</p>
+      <p class="intro-title">– Portfolio / 2026 –</p>
+      <p class="intro-soft">kajonkiet.k@commde.com<br>(+66) 95 946 4747</p>
+      <p>communication design student</p>
+    </div>
+  </div>
   <header class="site-head" id="site-head">
     <div class="site-bar">
       <button class="site-name" type="button" aria-expanded="false" aria-controls="site-menu">Kajonkiet Khamsuk</button>

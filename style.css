@@ -184,7 +184,8 @@ ol { list-style: none; }
   max-width: 100%;
   max-height: var(--feature-h);
   opacity: 0;
-  transition: opacity .9s ease;
+  translate: 0 0;
+  transition: opacity 1.1s ease, translate 1.1s cubic-bezier(.25, .6, .3, 1);
 }
 .feature-stage img.is-current { opacity: 1; }
 .feature-stage:hover img.is-current { opacity: .55; transition-duration: .3s; }
@@ -197,13 +198,47 @@ ol { list-style: none; }
   margin-top: 16px;
   text-align: center;
 }
+.feature-caption { transition: opacity .45s ease, translate .45s ease; }
+.feature-caption.is-out { opacity: 0; translate: -10px 0; }
+.feature-caption.is-in { opacity: 0; translate: 10px 0; transition: none; }
 .feature-title { text-underline-offset: 2px; }
 .feature-details { color: var(--soft); font-style: italic; }
 
 .work-details { color: var(--soft); font-style: italic; }
 
 @media (prefers-reduced-motion: reduce) {
-  .feature-stage img { transition: none; }
+  .feature-stage img, .feature-caption { transition: none; }
+}
+
+.intro {
+  display: none;
+  position: fixed;
+  inset: 0;
+  z-index: 100000;
+  align-items: center;
+  justify-content: center;
+  background: var(--paper);
+  text-align: center;
+  cursor: pointer;
+  transition: opacity 1s ease;
+}
+.show-intro .intro { display: flex; }
+.intro.is-done { opacity: 0; pointer-events: none; }
+.intro-cover {
+  font-size: 18px;
+  line-height: 1.6;
+  letter-spacing: .04em;
+  opacity: 0;
+  transition: opacity 1.2s ease;
+}
+.intro.is-visible .intro-cover { opacity: 1; }
+.intro-cover p { margin: 0; }
+.intro-soft { color: var(--soft); }
+.intro-title { margin: 1.4em 0 1.2em !important; }
+.intro-thai { font-size: 19px; }
+@media (max-width: 900px) {
+  .intro-cover { font-size: 15px; }
+  .intro-thai { font-size: 16px; }
 }
 
 .works-page {
@@ -405,6 +440,7 @@ ol { list-style: none; }
 .info-contact a:hover { text-decoration: underline; }
 .info-cv { margin-top: 1.6em; }
 .info-cv a { text-decoration: underline; text-underline-offset: 2px; }
+.info-cv.info-portfolio { margin-top: .2em; }
 
 .info-entry + .info-entry { margin-top: 3%; }
 .info-lines { margin-top: 0.2em; padding-left: var(--indent); }

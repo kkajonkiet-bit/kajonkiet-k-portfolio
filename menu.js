@@ -8,6 +8,11 @@ function setOpen(open) {
 
 nameBtn.addEventListener("click", () => setOpen(!head.classList.contains("is-open")));
 
+nameBtn.addEventListener("dblclick", () => {
+  setOpen(false);
+  location.href = "index.html?intro";
+});
+
 document.addEventListener("keydown", (e) => {
   if (e.key === "Escape" && head.classList.contains("is-open")) {
     setOpen(false);
