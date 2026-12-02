@@ -1,11 +1,3 @@
-// Works page: builds the list from WORKS (works-data.js). At first only the
-// list shows; clicking a title shows that project's text and images, and
-// clicking it again hides them. The selection lives in the address
-// (works.html#slug) so each project can be linked to directly.
-//
-// The "Works" heading opens a dropdown of CATEGORIES that filters the list.
-// On phones, while a project is open the list folds up to that heading;
-// opening the dropdown brings the list back.
 const list = document.getElementById("works-list");
 const text = document.getElementById("work-text");
 const images = document.getElementById("work-images");
@@ -14,9 +6,7 @@ const catToggle = document.getElementById("cat-toggle");
 const catLabel = document.getElementById("cat-label");
 const catMenu = document.getElementById("cat-menu");
 const isPhone = () => window.matchMedia("(max-width: 900px)").matches;
-let category = null; // null = all works
-
-// ---------- the "Works" dropdown ----------
+let category = null;
 
 function setListOpen(open) {
   listCol.classList.toggle("list-collapsed", !open);
@@ -25,7 +15,7 @@ function setListOpen(open) {
 function setCatOpen(open) {
   listCol.classList.toggle("cat-open", open);
   catToggle.setAttribute("aria-expanded", String(open));
-  // phones with a project open: the dropdown also unfolds / folds the list
+
   if (isPhone() && listCol.classList.contains("has-work")) setListOpen(open);
 }
 
@@ -41,7 +31,7 @@ function setCategory(cat) {
   list.querySelectorAll("li[data-cats]").forEach((li) => {
     li.hidden = !!cat && !li.dataset.cats.split("|").includes(cat);
   });
-  // hide a year heading when none of its works are shown
+
   list.querySelectorAll("li.works-year").forEach((h) => {
     let n = h.nextElementSibling, any = false;
     while (n && !n.classList.contains("works-year")) { if (!n.hidden) any = true; n = n.nextElementSibling; }
@@ -59,13 +49,11 @@ catMenu.replaceChildren(...[null, ...CATEGORIES].map((cat) => {
     setCategory(cat);
     listCol.classList.remove("cat-open");
     catToggle.setAttribute("aria-expanded", "false");
-    setListOpen(true); // show the filtered list, also on phones
+    setListOpen(true);
   });
   li.append(b);
   return li;
 }));
-
-// ---------- the selected project ----------
 
 const set = (sel, value) => {
   const el = text.querySelector(sel);
@@ -73,10 +61,8 @@ const set = (sel, value) => {
   el.hidden = !value;
 };
 
-// plain text with links to other works: [title](slug) becomes a link to
-// works.html#slug (underlined on hover, like the links in Experience)
 function appendLinked(el, str) {
-  const bits = str.split(/\[([^\]]+)\]\(([^)\s]+)\)/); // text, title, slug, text, …
+  const bits = str.split(/\[([^\]]+)\]\(([^)\s]+)\)/);
   for (let k = 0; k < bits.length; k += 3) {
     if (bits[k]) el.append(bits[k]);
     if (k + 2 >= bits.length) break;
@@ -88,9 +74,6 @@ function appendLinked(el, str) {
   }
 }
 
-// text with footnote markers: write [^1], [^2] … in intro / concept / reflect;
-// each becomes a small superscript number that points to that footnote.
-// [title](slug) links to another work.
 function setWithNotes(sel, value) {
   const el = text.querySelector(sel);
   el.hidden = !value;
@@ -110,7 +93,7 @@ function setWithNotes(sel, value) {
       if (!note) return;
       note.scrollIntoView({ behavior: "smooth", block: "nearest" });
       note.classList.remove("is-flash");
-      void note.offsetWidth; // restart the highlight
+      void note.offsetWidth;
       note.classList.add("is-flash");
     });
     sup.append(b);
@@ -133,35 +116,30 @@ function render(work) {
   }));
   notes.hidden = !notes.children.length;
 
-  // process archive: slides from the making of the work (work.process)
   const process = (work.process || []).map((p) => (typeof p === "string" ? { src: p } : p));
   const slides = process.map((p, i) => ({
     src: p.src, alt: p.caption || `Process slide ${i + 1}`,
     caption: `Process ${i + 1} / ${process.length}${p.caption ? ` — ${p.caption}` : ""}`,
   }));
 
-  // gallery: each image is "full" (whole column) or "half" (two side by side).
-  // Real photos keep their own proportions; placeholders use `ratio` if given.
-  // every photo opens large (viewer.js); ← / → step through the gallery
   const photos = (work.images || []).filter((img) => img.src);
   const big = photos.map((img) => ({ src: img.src, alt: img.alt, caption: img.caption }));
 
   images.replaceChildren(...(work.images || []).map((img) => {
     const frame = document.createElement("div");
     frame.className = `frame ${img.size === "half" ? "half" : "full"}`;
-    if (img.fit) frame.classList.add("fit"); // keep the whole work on screen
-    if (img.space) frame.classList.add("space-after"); // extra room underneath
-    if (img.mat) frame.classList.add("mat", `mat-${img.mat}`); // backdrop: black / grey / white
+    if (img.fit) frame.classList.add("fit");
+    if (img.space) frame.classList.add("space-after");
+    if (img.mat) frame.classList.add("mat", `mat-${img.mat}`);
     if (img.ratio) frame.style.aspectRatio = img.ratio;
     if (img.youtube) {
-      // a YouTube video, with a plain link underneath in case it can't play here
+
       frame.classList.add("video");
       const box = document.createElement("div");
       box.className = "video-box";
       box.style.aspectRatio = img.ratio || "16 / 9";
       if (location.protocol === "file:") {
-        // YouTube refuses to play inside a page opened straight from disk
-        // ("Video unavailable"), so show its thumbnail as a link instead.
+
         const poster = document.createElement("a");
         poster.href = `https://youtu.be/${img.youtube}`;
         poster.target = "_blank";
@@ -190,13 +168,13 @@ function render(work) {
       frame.style.aspectRatio = "";
       frame.append(box, link);
     } else if (img.video) {
-      // a video file from the site's own folder (works-data.js: video, poster)
+
       frame.classList.add("video");
       const v = document.createElement("video");
       v.src = img.video;
       if (img.poster) v.poster = img.poster;
       v.controls = v.playsInline = true;
-      v.preload = "none"; // nothing downloads until play is pressed
+      v.preload = "none";
       v.setAttribute("aria-label", img.alt || `${work.title} (video)`);
       v.style.cssText = "display:block;width:100%;height:auto;background:#000";
       frame.style.aspectRatio = "";
@@ -222,8 +200,6 @@ function render(work) {
     return frame;
   }));
 
-  // under the gallery: the process slides as a preview slideshow
-  // (one slide at a time, ← / → and a strip of small thumbnails; click = large view)
   clearInterval(window.processTimer);
   if (process.length) {
     const box = document.createElement("section");
@@ -276,7 +252,7 @@ function render(work) {
       const t = thumbs[cur];
       strip.scrollTo({ left: t.offsetLeft - strip.clientWidth / 2 + t.clientWidth / 2, behavior: "smooth" });
     }
-    // plays on its own every 4 s; pauses while the pointer is over it or the large view is open
+
     function restart() {
       clearInterval(window.processTimer);
       if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
@@ -304,7 +280,7 @@ function show(work) {
   setListOpen(!work);
   if (work) {
     render(work);
-    // each project starts from the top of its text and its gallery
+
     text.scrollTop = images.scrollTop = 0;
   }
 
@@ -315,8 +291,6 @@ function show(work) {
   document.title = work ? `${work.title} — Kajonkiet Khamsuk` : "Works — Kajonkiet Khamsuk";
 }
 
-// the list is grouped by year: an underlined year heading, then its works
-// (in the order of works-data.js) with just their titles
 let lastYear = null;
 list.replaceChildren(...WORKS.flatMap((work) => {
   const out = [];
@@ -333,7 +307,7 @@ list.replaceChildren(...WORKS.flatMap((work) => {
   a.href = `#${work.slug}`;
   a.dataset.slug = work.slug;
   a.textContent = work.title;
-  // clicking the open project again closes it
+
   a.addEventListener("click", (e) => {
     if (a.hasAttribute("aria-current")) {
       e.preventDefault();
@@ -353,7 +327,7 @@ function fromHash() {
 
 window.addEventListener("hashchange", () => {
   fromHash();
-  // phones: the list has folded up, so start the project from the top
+
   if (!text.hidden && isPhone()) window.scrollTo({ top: 0 });
 });
 window.addEventListener("popstate", fromHash);

@@ -1,31 +1,9 @@
-// ============================================================
-//  LIST OF WORKS — edit your projects here.
-//  Each project appears in the list (in this order) and, when
-//  selected, fills the middle and right columns.
-//
-//  slug        short id used in the page address (works.html#slug)
-//  title       project name             year   shown after the title
-//  categories  one or more of the CATEGORIES below (for the "Works" filter)
-//  details     line under the name (discipline / format)
-//  intro / concept / reflect   the three text blocks ("" = not shown;
-//              concept is the indented one)
-//  notes       footnotes at the bottom of the middle column, one line each
-//              (credits / collaborators, where it was exhibited)
-//  images      src = path to the photo ("" shows the grey placeholder)
-//              size = "full" (whole column width) or "half" (two side by side)
-//              or a video: { video: "assets/works/…/video.mp4", poster: "…jpg", size: "full" }
-//              caption = small text under the photo when it is opened large
-//              space: true = extra room under this photo (sets it apart from the rest)
-//              mat: "black" = black backdrop around the photo (for book spreads)
-//              mat: "grey"  = soft light-grey backdrop, photo small and centred
-//              mat: "white" = plain white backdrop
-//  process     optional list of process slides ("assets/works/…/process/01.jpg", …)
-//              shown as an archive grid under the gallery + a link in the text
-//              photos keep their own proportions; add ratio: "16 / 9" etc.
-//              only if you want to force a shape (it will crop to fit)
-// ============================================================
+// Works: one entry per project.
+//   slug, title, year, categories, details, intro, concept, reflect, notes
+//   images: { src, alt, size: "full" | "half", mat, fit, space }
+//           { youtube: "id" } or { video: "file.mp4", poster: "file.jpg" }
+//   In text: [title](slug) links to another work.
 
-// the filter in the "Works" dropdown, in this order
 const CATEGORIES = ["Printed Matters", "Visual Design", "Display Design", "Collaborated Projects"];
 
 const WORKS = [
@@ -89,7 +67,7 @@ const WORKS = [
     notes: [
       "Collaborators: Tanrutai Luangsuree and Prada Sumpatchalit",
       "Exhibited in Route of Roots, Living Plant Museum, Chulalongkorn University, 2026",
-    
+
     ],
     images: [
       { src: "assets/works/prelude-pour-une-canopee/01.jpg", alt: "Light-reflective sculptures among the plants of the Living Plant Museum, by day", size: "full" },
@@ -118,7 +96,7 @@ const WORKS = [
     notes: [
       "Collaborators: Gulisara Touranachun, Kajonkiet Khamsuk, Pawarisa Naphanuruk, Woramet Harilertrat and Nuné Machamnean",
       "Part of Wang Burapha Design Lab, Bangkok Book District, 2nd Edition, 2026",
-      
+
     ],
     images: [
       { src: "assets/works/passage-of-ruamsarn/01.jpg", alt: "A bookmark held over a book", size: "full" },
@@ -143,7 +121,7 @@ const WORKS = [
       "Book design and story by Kajonkiet Khamsuk", "illustration by Siranarin Athinanthanakorn",
       "With thanks to Pa Tuk and P’Wut, who look after the library, and to all the children",
     ],
-    // mat: "black" = shown on a black backdrop, like a book spread
+
     images: [
       { src: "assets/works/a-little-world/01.jpg", alt: "Front cover: a circle of children's faces", size: "full", mat: "black" },
       { src: "assets/works/a-little-world/02.jpg", alt: "Back cover: a football on a green field", size: "full", mat: "black" },
@@ -341,7 +319,7 @@ const WORKS = [
     concept: "Each spread is a numbered sequence of four panels: lost in the crowd, spotting a way out, the trick, and the escape. A balloon, a unicycle, juggling and more become the clown's tools for rising above the crush. Drawn in a limited palette of orange, brown and yellow with halftone crowds, the story is told through image alone.",
     reflect: "",
     notes: [],
-    // mat: "grey" = soft light-grey backdrop
+
     images: [
       { src: "assets/works/crowded-clown/01.jpg", alt: "Cover: How To Survive Crowd Crush, a guide for clowns", size: "half", mat: "black" },
       { src: "assets/works/crowded-clown/02.jpg", alt: "Back cover: the clown's face in white on orange", size: "half", mat: "black" },

@@ -4,20 +4,16 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Works — Kajonkiet Khamsuk</title>
-  <!-- tab icon: ขจร in Thongterm Light on white (assets/icon) -->
   <link rel="icon" type="image/png" sizes="32x32" href="assets/icon/favicon-32.png">
   <link rel="icon" type="image/png" sizes="48x48" href="assets/icon/favicon-48.png">
   <link rel="apple-touch-icon" href="assets/icon/apple-touch-icon.png">
-  <!-- Adobe Fonts kit: Times New Roman (English) + Thongterm (Thai) -->
   <link rel="stylesheet" href="https://use.typekit.net/rfq2vyh.css">
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
-  <!-- ===== shared header (same on every page; mark the current page with aria-current) ===== -->
   <header class="site-head" id="site-head">
     <div class="site-bar">
       <button class="site-name" type="button" aria-expanded="false" aria-controls="site-menu">Kajonkiet Khamsuk</button>
-      <!-- top right: opens note.txt, a plain text note, in a new tab -->
       <a class="slashes" href="note.txt" target="_blank" rel="noopener" aria-label="A note (opens in a new tab)">////////////////////////</a>
     </div>
 
@@ -40,13 +36,9 @@
 
     <div class="site-rules" aria-hidden="true"><span></span><span></span><span></span></div>
   </header>
-  <!-- ===== /shared header ===== -->
 
   <main class="works-page">
-    <!-- column 1: list of works (filled from works-data.js) -->
     <aside class="works-list-col scroll-area">
-      <!-- "Works" opens a dropdown of categories that filters the list
-           (on phones it also unfolds the list while a project is open) -->
       <div class="col-head">
         <button class="cat-toggle" id="cat-toggle" type="button" aria-expanded="false" aria-controls="cat-menu">Works<span id="cat-label"></span></button>
         <div class="cat-drop"><ul class="cat-menu" id="cat-menu" aria-label="Filter works by category"></ul></div>
@@ -55,7 +47,6 @@
       <p class="works-copy">© 2026 Kajonkiet Khamsuk, All Rights Reserved.</p>
     </aside>
 
-    <!-- column 2: the selected project's name and text -->
     <article class="works-text-col scroll-area" id="work-text" aria-live="polite" hidden>
       <div class="col-head">
         <p class="work-name"></p>
@@ -69,7 +60,6 @@
       <ol class="work-notes"></ol>
     </article>
 
-    <!-- column 3: the selected project's images -->
     <section class="works-images scroll-area" id="work-images" aria-label="Project images" hidden></section>
   </main>
 

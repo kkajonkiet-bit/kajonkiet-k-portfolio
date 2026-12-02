@@ -1,20 +1,5 @@
-// ============================================================
-//  INFO — edit the About and Experience content here.
-//
-//  The page shows "Info" on the left, then every row of both parts
-//  in order. Each row's label goes in the middle column (About,
-//  Education …); on Experience the middle column says "Experience"
-//  and the row labels (years) go in the small column on the right.
-//  An entry's `label` (a year, Scope …) also goes in that small column.
-//
-//  Each part has:
-//    note  the footnote at the bottom left (what the part contains)
-//    rows  one row per label in the middle column
-//
-//  A row has a `label` (middle column) and `entries` (right column).
-//  An entry has a `heading` and indented `lines` underneath
-//  Experience entries use `venue` and `text` instead (see below).
-// ============================================================
+// Info page: About and Experience.
+//   In text: *words* = italic, [title](slug) = link to a work, \n = new line.
 
 const INFO = {
   about: {
@@ -23,18 +8,18 @@ const INFO = {
     rows: [
       {
         label: "About",
-        // the introduction is a paragraph instead of entries
+
         intro: {
           heading: "",
           text: "My name is Kajonkiet Khamsuk. I am a designer interested in subtle and poetic forms of visual communication. My practice begins with observing, collecting, and exploring the contexts, meanings and relationships between images, materials, and information. Through printed matter, publications, photography, and curatorial practices, I bring these elements together to reveal and extend the stories they hold. I am interested in how their arrangement and interaction can create new meanings and ways of seeing.",
-          // its own paragraph under the introduction, on the website only (not in the CV)
+
           invite: "If you are interested in collaborating or commissioning, you can contact me directly through the options below. See you along the way.",
         },
       },
-      
+
       {
         label: "Education",
-        // label = small column on the left (years); heading in black, venue in grey
+
         entries: [
           {
             label: "2024 – 2027",
@@ -63,10 +48,8 @@ const INFO = {
       },
       {
         label: "Based in",
-        full: true, // starts at the same edge as the About text
-        // heading = where you live now; venue (grey) = earlier places, one per line.
-        // When you move: put the new city in heading and add the old one to the top of venue,
-        // e.g. heading: "Antwerp, Belgium (Current)", venue: "Bangkok, Thailand\nPhuket, Thailand"
+        full: true,
+
         entries: [
           { heading: "Bangkok, Thailand (Current)", venue: "Phuket, Thailand" },
         ],
@@ -77,8 +60,7 @@ const INFO = {
   experience: {
     title: "Experience",
     note: "© 2026 Kajonkiet Khamsuk, All Rights Reserved.",
-    // each entry: heading, venue (grey, under it), text (indented lines).
-    // In text: *words* = italic, [title](slug) = link to that work.
+
     rows: [
       {
         label: "2026",

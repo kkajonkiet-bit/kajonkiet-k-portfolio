@@ -3,38 +3,20 @@
 <head>
   <meta charset="utf-8">
   <title>Kajonkiet Khamsuk — CV</title>
-  <!-- tab icon: ขจร in Thongterm Light on white (assets/icon) -->
   <link rel="icon" type="image/png" sizes="32x32" href="../assets/icon/favicon-32.png">
   <link rel="icon" type="image/png" sizes="48x48" href="../assets/icon/favicon-48.png">
   <link rel="apple-touch-icon" href="../assets/icon/apple-touch-icon.png">
-  <!--
-    CV source (A4). Built from the same data as the website:
-      About       → the About text in info-data.js (without "My name is …")
-      Education   → Education in info-data.js
-      Scopes      → Scopes in info-data.js
-      Experiences → Experience in info-data.js
-    Edit those files, then print this page to PDF again
-    (cv/Kajonkiet-Khamsuk-CV.pdf). The contact lines and the Thai name are
-    written below in this file.
-
-    Layout: three columns like the website: section name | years / labels |
-    content. A tall header with the name (top left) and About (top right),
-    the Thai name and contacts at its foot, then rules between sections.
-  -->
-  <!-- Adobe Fonts kit: Times New Roman (English) + Thongterm (Thai) -->
   <link rel="stylesheet" href="https://use.typekit.net/rfq2vyh.css">
-  <style>
-    @page { size: A4; margin: 13mm 16mm 11mm; }
+  <style>    @page { size: A4; margin: 13mm 16mm 11mm; }
     :root {
       --ink: #333; --soft: #8a8a8a; --rule: #b4b4b4;
-      --cols: 28% 11% 1fr;       /* section | years | content */
+      --cols: 28% 11% 1fr;
     }
     * { box-sizing: border-box; margin: 0; padding: 0; }
     body { font: 8.3pt/1.28 "times-new-roman", Times, "Times New Roman", "thongterm", serif; color: var(--ink); background: white; }
     a { color: inherit; text-decoration: none; }
     .soft { color: var(--soft); }
 
-    /* header: name + About on top, Thai name + contacts at the foot */
     header {
       display: grid;
       grid-template-columns: var(--cols);
@@ -48,7 +30,6 @@
     .thai { grid-column: 1; grid-row: 3; align-self: end; font-size: 11pt; line-height: 1.2; font-family: "thongterm", serif; }
     .contact { grid-column: 3; grid-row: 3; align-self: end; color: var(--soft); }
 
-    /* sections */
     section {
       display: grid;
       grid-template-columns: var(--cols);
@@ -61,7 +42,7 @@
     .row { display: grid; grid-template-columns: subgrid; grid-column: 1 / -1; break-inside: avoid; }
     .row > .label { grid-column: 1; }
     .row > .body { grid-column: 2; }
-    /* subgrid isn't everywhere: fall back to the same widths */
+
     @supports not (grid-template-columns: subgrid) {
       .rows { grid-template-columns: calc(11 / 72 * 100%) 1fr; }
       .row { grid-template-columns: calc(11 / 72 * 100%) 1fr; }
@@ -69,12 +50,11 @@
     .venue { color: var(--soft); white-space: pre-line; }
     .lines { white-space: pre-line; }
 
-    /* experiences: heading + "at …" on one line, the role indented below */
     .entries { display: grid; row-gap: 2.4mm; }
     .entry { break-inside: avoid; }
     .desc { padding-left: 4mm; }
     .desc a { text-decoration: underline; text-underline-offset: 1.5pt; text-decoration-thickness: 0.4pt; }
-  </style>
+</style>
 </head>
 <body>
   <header>
@@ -105,15 +85,14 @@
   </section>
 
   <script src="../info-data.js"></script>
-  <script>
-    const SITE = "https://kajonkiet-k.com/works.html#";
+  <script>    const SITE = "https://kajonkiet-k.com/works.html#";
     const el = (tag, cls, text) => {
       const e = document.createElement(tag);
       if (cls) e.className = cls;
       if (text != null) e.textContent = text;
       return e;
     };
-    // same marks as the website: *italic*, [title](slug) → underlined link to the work online
+
     function rich(text) {
       const frag = document.createDocumentFragment();
       const re = /\*([^*]+)\*|\[([^\]]+)\]\(([^)]+)\)/g;
@@ -134,7 +113,6 @@
     };
     const rowsBy = Object.fromEntries(INFO.about.rows.map((r) => [r.label, r]));
 
-    // About: the website's About text without the "My name is …" opening
     const intro = INFO.about.rows.find((r) => r.intro).intro.text;
     document.getElementById("about").textContent = intro.replace(/^My name is [^.]*\.\s*/, "");
 
@@ -147,7 +125,6 @@
     document.getElementById("scopes").append(...rowsBy.Scopes.entries.map((e) =>
       row(e.label, el("p", "body", (e.lines || []).join(" / ")))));
 
-    // Experiences: drop the website's "(Exhibition)" style notes from the headings
     const tidy = (h) => h.replace(/,?\s*\([^)]*\)/g, "").trim();
     document.getElementById("experience").append(...INFO.experience.rows.map((r) => {
       const list = el("div", "body entries");
@@ -161,6 +138,6 @@
       });
       return row(r.label, list);
     }));
-  </script>
+</script>
 </body>
 </html>

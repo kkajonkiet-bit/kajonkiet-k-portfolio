@@ -1,10 +1,3 @@
-// ============================================================
-//  HOME — selected projects slideshow.
-//  Each entry: the project's slug (from works-data.js) and the photo
-//  to show. Photos keep their own proportions (portrait, landscape or
-//  square). The caption (title, year, details) comes from works-data.js.
-// ============================================================
-
 const FEATURED = [
   { slug: "a-cave-within-a-cave", src: "assets/works/a-cave-within-a-cave/02.jpg" },
   { slug: "passage-of-ruamsarn", src: "assets/works/passage-of-ruamsarn/02.jpg" },
@@ -17,9 +10,7 @@ const FEATURED = [
   { slug: "out-of-sight-out-of-mind", src: "assets/works/out-of-sight-out-of-mind/09.jpg" },
   { slug: "weightless-moments", src: "assets/works/weightless-moments/01.jpg" },
 ];
-const INTERVAL = 4500; // ms between slides
-
-// ------------------------------------------------------------
+const INTERVAL = 4500;
 
 const feature = document.getElementById("feature");
 const stage = document.getElementById("feature-stage");
@@ -35,7 +26,7 @@ const slides = FEATURED.map((f) => {
   img.src = f.src;
   img.alt = work.title;
   stage.append(img);
-  // decode every photo up front so a slide never flashes empty when it comes in
+
   img.decode?.().catch(() => {});
   return {
     slug: f.slug,
@@ -69,17 +60,14 @@ function stop() { clearInterval(timer); timer = null; }
 prevBtn.addEventListener("click", () => { show(current - 1); start(); });
 nextBtn.addEventListener("click", () => { show(current + 1); start(); });
 
-// pause while the pointer is over the slideshow
 feature.addEventListener("pointerenter", (e) => { if (e.pointerType === "mouse") { hovering = true; stop(); } });
 feature.addEventListener("pointerleave", () => { hovering = false; start(); });
 
-// keyboard: arrows switch while the slideshow has focus
 feature.addEventListener("keydown", (e) => {
   if (e.key === "ArrowLeft") { show(current - 1); start(); }
   if (e.key === "ArrowRight") { show(current + 1); start(); }
 });
 
-// touch: swipe left / right on the photo (a swipe doesn't open the project)
 let touchX = null;
 let swiped = false;
 stage.addEventListener("touchstart", (e) => { touchX = e.touches[0].clientX; swiped = false; }, { passive: true });

@@ -1,25 +1,20 @@
-/* Fonts (Adobe Fonts kit rfq2vyh, linked in the <head> of every page):
-   Times New Roman for English, Thongterm for Thai (Times has no Thai letters). */
-
 :root {
-  --ink: #333;             /* main text: a soft black, lighter than pure black */
-  --rule: #b4b4b4;          /* header lines and footnote rules: light grey keeps the page airy */
-  --soft: #8a8a8a;          /* secondary text: details lines, footnotes, captions */
+  --ink: #333;
+  --rule: #b4b4b4;
+  --soft: #8a8a8a;
   --placeholder: #e3e3e3;
   --paper: white;
   --gutter: 16px;
   --font: "times-new-roman", Times, "Times New Roman", "thongterm", serif;
-  /* shared spacing (the info page is the reference) */
-  /* type sizes */
-  --weight: 400;           /* font weight: 400 regular or 700 bold (the only weights of Times and Thongterm) */
-  --text: 16px;           /* everything by default */
-  --small: 13px;            /* footnotes */
-  --caption: 13.5px;        /* inventory captions */
-  --quote: 15px;            /* inventory quotes */
-  --top: 64px;              /* first line of content, measured from the lines */
-  --indent: 2em;          /* indented text blocks */
-  /* 5-track grid shared by the menu, the rules and the page columns:
-     col 1 | gap | col 2 | wider gap | col 3 */
+
+  --weight: 400;
+  --text: 16px;
+  --small: 13px;
+  --caption: 13.5px;
+  --quote: 15px;
+  --top: 64px;
+  --indent: 2em;
+
   --cols: 22.9% 2.3% 22.9% 4.2% 1fr;
 }
 
@@ -27,9 +22,6 @@
 
 html { background: var(--paper); color: var(--ink); }
 
-/* The screen is a fixed frame: the header (bar + lines) never moves and the
-   page itself never scrolls. Content below the lines scrolls inside its own
-   column (see .scroll-area). */
 body {
   height: 100vh;
   height: 100svh;
@@ -50,7 +42,6 @@ ol { list-style: none; }
 
 [hidden] { display: none !important; }
 
-/* an area that scrolls on its own, with the scrollbar hidden */
 .scroll-area {
   min-height: 0;
   height: 100%;
@@ -60,7 +51,6 @@ ol { list-style: none; }
 }
 .scroll-area::-webkit-scrollbar { display: none; }
 
-/* placeholder frame: grey box with a thin X */
 .frame {
   position: relative;
   background: var(--placeholder);
@@ -74,8 +64,6 @@ ol { list-style: none; }
 }
 .frame img { width: 100%; height: 100%; object-fit: cover; }
 
-/* ---------- shared header + dropdown ---------- */
-
 .site-head { flex: none; padding: 22px var(--gutter) 0; }
 
 .site-menu-inner,
@@ -84,7 +72,7 @@ ol { list-style: none; }
 .site-bar { display: flex; justify-content: space-between; align-items: baseline; }
 
 .site-bar { gap: 22px; }
-/* the "////" in the top right: a link to note.txt, no underline */
+
 .slashes {
   font: inherit;
   color: inherit;
@@ -114,8 +102,6 @@ ol { list-style: none; }
 .is-open .site-name { text-decoration: underline; }
 .site-name:focus-visible { outline: 1px solid var(--ink); outline-offset: 3px; }
 
-/* dropdown: collapses to zero height; when open it pushes the lines and the
-   content area down (the content area gets shorter, nothing scrolls) */
 .site-menu {
   display: grid;
   grid-template-rows: 0fr;
@@ -154,22 +140,15 @@ ol { list-style: none; }
 .site-rules span:nth-child(2) { grid-column: 3; }
 .site-rules span:nth-child(3) { grid-column: 5; }
 
-/* ---------- landing ---------- */
-
-/* the landing area fills the screen below the closed header; opening the
-   menu slides it down (the bottom is cut off by the screen edge) */
 .landing-main {
   flex: 1;
   min-height: 0;
   overflow: hidden;
   padding: var(--top) var(--gutter) 0;
-  /* tallest a slideshow photo may be: the screen minus header, gaps and caption */
+
   --feature-h: max(320px, calc(100svh - 230px));
 }
 
-/* selected projects slideshow: "left" | photo | "right", caption underneath.
-   The stage is a fixed box, so "left", "right" and the caption never move;
-   each photo keeps its own proportions and sits centred inside the box. */
 .feature-row {
   display: grid;
   grid-template-columns: 1fr 4fr 1fr;
@@ -182,7 +161,7 @@ ol { list-style: none; }
   background: none;
   border: 0;
   padding: 8px 12px;
-  font-size: 28px;          /* the « » arrows */
+  font-size: 28px;
   line-height: 1;
   cursor: pointer;
   text-underline-offset: 2px;
@@ -220,16 +199,13 @@ ol { list-style: none; }
 }
 .feature-title { text-underline-offset: 2px; }
 .feature-details { color: var(--soft); font-style: italic; }
-/* the line under a project's name (discipline / format): italic, softer */
+
 .work-details { color: var(--soft); font-style: italic; }
 
 @media (prefers-reduced-motion: reduce) {
   .feature-stage img { transition: none; }
 }
 
-/* ---------- works ---------- */
-
-/* three columns filling the space under the lines; each scrolls on its own */
 .works-page {
   flex: 1;
   min-height: 0;
@@ -237,21 +213,20 @@ ol { list-style: none; }
   grid-template-columns: var(--cols);
   grid-template-rows: 100%;
   padding: 0 var(--gutter);
-  container-type: size;   /* lets the gallery size photos to the visible height (cqh) */
+  container-type: size;
 }
 .works-page > .scroll-area { padding: var(--top) 0 24px; }
 
 .works-list-col { grid-column: 1; display: flex; flex-direction: column; }
-.works-list-col > * { flex-shrink: 0; } /* keep the open dropdown its full height (the column scrolls instead) */
-/* copyright at the bottom of the works list, styled like the footnotes */
+.works-list-col > * { flex-shrink: 0; }
+
 .works-copy { margin-top: auto; padding-top: 48px; font-size: var(--small); line-height: 1.75; color: var(--soft); }
 .works-copy::before { content: ""; display: block; width: 100px; border-top: 1px solid var(--rule); margin-bottom: 22px; }
-@media (max-width: 900px) { .works-list-col.has-work .works-copy { display: none; } } /* phones: only on the list, not under a project */
+@media (max-width: 900px) { .works-list-col.has-work .works-copy { display: none; } }
 .works-text-col { grid-column: 3; display: flex; flex-direction: column; }
 
 .col-head { min-height: 110px; }
 
-/* "Works" heading: opens the category dropdown */
 .cat-toggle {
   font: inherit;
   color: inherit;
@@ -283,7 +258,7 @@ ol { list-style: none; }
 }
 .cat-open .cat-menu { visibility: visible; transition: none; }
 .cat-menu li:first-child { margin-top: .6em; }
-.cat-menu li:last-child { margin-bottom: 6em; } /* room between the open category menu and the list */
+.cat-menu li:last-child { margin-bottom: 6em; }
 .cat-menu button {
   font: inherit;
   color: inherit;
@@ -297,16 +272,11 @@ ol { list-style: none; }
 .cat-menu button:hover,
 .cat-menu button[aria-current] { text-decoration: underline; }
 
-/* works list, spaced from the mockup: titles 2 lines apart, a year sits 1.65 lines
-   above its first title, 1 extra line before each new year.
-   --pitch = distance between titles (same on desktop and phones; on short
-   screens the list scrolls rather than getting tighter). */
 .works-list { --pitch: 2em; }
 .works-list li { line-height: var(--pitch); }
 .works-list .works-year { line-height: calc(var(--pitch) * .825); padding-left: 1em; text-decoration: underline; text-underline-offset: 2px; }
 .works-list li + .works-year { margin-top: calc(var(--pitch) * .5); }
-/* desktop: the list moves up by its first year line, so the first title sits
-   level with the first line of the project's description; the year sits above */
+
 @media (min-width: 901px) {
   .works-list { margin-top: calc(var(--pitch) * -.825 - (var(--pitch) - 1.5em) / 2); }
 }
@@ -315,7 +285,6 @@ ol { list-style: none; }
 .work-body p + p { margin-top: 3.2em; }
 .work-concept { padding-left: var(--indent); }
 
-/* footnotes sit at the bottom of the column (or after the text if it's long) */
 .work-notes {
   margin-top: auto;
   padding-top: 48px;
@@ -330,26 +299,23 @@ ol { list-style: none; }
   border-top: 1px solid var(--rule);
   margin-bottom: 22px;
 }
-/* footnotes on every page: softer grey, so the main text leads */
+
 .work-notes, .info-note, .inv-notes { color: var(--soft); }
 
-/* gallery (layout not final): "full" spans the column, "half" sits two side by side.
-   Real photos keep their own proportions; empty placeholders get a default shape. */
 .works-images {
   grid-column: 5;
   display: grid;
   grid-template-columns: 1fr 1fr;
   align-content: start;
   align-items: start;
-  grid-auto-rows: max-content;   /* rows never shrink to fit the scroll box */
+  grid-auto-rows: max-content;
   gap: 5px;
 }
 .works-images .full { grid-column: 1 / -1; }
 .works-images .space-after { margin-bottom: 32px; }
 .works-images .frame:has(img) { background: none; }
 .works-images .frame img { height: auto; }
-/* backdrops around a photo (mat: "black" / "grey" / "white" in works-data.js)
-   black = book spreads; grey = soft product-shot backdrop, work small and centred */
+
 .works-images .frame.mat { padding: 7% 6%; }
 .works-images .half.mat { padding: 12% 10%; }
 .works-images .frame.mat-black { background: #000; }
@@ -359,7 +325,7 @@ ol { list-style: none; }
   padding: 14% 12%;
 }
 .works-images .half.mat-grey { padding: 20% 16%; }
-/* fit + black backdrop: the whole poster and its black border stay on screen, centred */
+
 .works-images .fit.mat { display: flex; justify-content: center; padding: 48px; }
 .works-images .fit.mat-grey { padding: 72px; }
 .works-images .fit.mat img { max-height: calc(100cqh - var(--top) - 24px - 96px); width: auto; max-width: 100%; }
@@ -367,7 +333,7 @@ ol { list-style: none; }
 .works-images .full.empty { aspect-ratio: 4 / 3; }
 .works-images .zoomable { cursor: zoom-in; }
 .works-images .zoomable:focus-visible { outline: 1px solid var(--ink); outline-offset: 3px; }
-/* fit: the whole work stays in view: never taller than the visible gallery */
+
 .works-images .fit img {
   width: auto;
   max-width: 100%;
@@ -378,8 +344,6 @@ ol { list-style: none; }
 .video-box iframe { display: block; width: 100%; height: 100%; border: 0; }
 .video-link { display: inline-block; margin-top: 8px; font-size: var(--small); }
 .works-images .half.empty { aspect-ratio: 3 / 4; }
-
-/* ---------- info ---------- */
 
 .info-page {
   flex: 1;
@@ -399,7 +363,6 @@ ol { list-style: none; }
 .info-tabs { display: flex; flex-direction: column; align-items: flex-start; }
 .info-tabs a + a { margin-top: 2.6em; }
 
-/* footnote: what the open part contains */
 .info-note { margin-top: auto; font-size: var(--small); line-height: 1.75; max-width: 30em; }
 .info-note::before {
   content: "";
@@ -409,9 +372,6 @@ ol { list-style: none; }
   margin-bottom: 22px;
 }
 
-/* the middle + right columns scroll together; each row puts its label in
-   the middle column and its content in the right one (subgrid keeps both
-   on the page's column lines) */
 .info-rows {
   grid-column: 3 / -1;
   display: grid;
@@ -423,25 +383,24 @@ ol { list-style: none; }
 .info-label { grid-column: 1; font: inherit; }
 .info-body { grid-column: 3; padding-bottom: 72px; }
 .info-row:last-child .info-body { padding-bottom: 0; }
-/* right column = small label column (years, Scope …) + content.
-   --info-sub = width of that small column; the contact list lines up with it */
+
 .info-rows { --info-sub: 8em; }
 .info-body { display: grid; grid-template-columns: var(--info-sub) 1fr; align-items: start; scroll-margin-top: var(--top); }
 .info-body.is-full { display: block; }
 .info-sub { padding-right: 1em; }
 .info-body.is-full .info-contact { padding-left: var(--info-sub); }
-/* spacing: between entries of a section, and more before a new section */
+
 .info-body { padding-bottom: 48px; }
 .info-row.is-section:not(:first-child) > * { margin-top: 48px; }
 .info-venue { white-space: pre-line; }
-/* first line of a block starts level with its labels */
+
 .info-content > .info-intro:first-child { margin-top: 0; }
 .info-entry > .info-lines:first-child { margin-top: 0; padding-left: 0; }
 
 .info-intro { margin-top: 1.4em; max-width: 37em; padding-left: calc(var() * 1)}
-/* the "thank you" paragraph: back at the left edge, under the introduction */
+
 .info-invite { margin-top: 1.6em; max-width: 37em; }
-/* t: / e: / ig: list, indented like the introduction, then *download cv* */
+
 .info-contact { margin-top: 1.6em; padding-left: calc(var(--indent) * 1.1); }
 .info-contact a:hover { text-decoration: underline; }
 .info-cv { margin-top: 1.6em; }
@@ -449,15 +408,12 @@ ol { list-style: none; }
 
 .info-entry + .info-entry { margin-top: 3%; }
 .info-lines { margin-top: 0.2em; padding-left: var(--indent); }
-/* Experience: heading, venue in grey right under it, then what was done
-   (indented, with *italic* key words and underlined links to the works) */
+
 .info-venue { color: var(--soft); }
 .info-desc { margin-top: 1%; padding-left: calc(var(--indent) * 1.1); max-width: 37em; }
-/* works named in Experience: plain, underlined on hover (same as the contacts) */
+
 .info-link { text-decoration: none; }
 .info-link:hover { text-decoration: underline; }
-
-/* ---------- inventory ---------- */
 
 .inv-page {
   flex: 1;
@@ -475,18 +431,18 @@ ol { list-style: none; }
   padding: var(--top) 0 24px;
 }
 .inv-page { position: relative; }
-/* bottom right, on the same line as the last footnote */
+
 .inv-tools {
   position: absolute;
   right: var(--gutter);
   bottom: 24px;
-  z-index: 99999; /* above dragged items */
+  z-index: 99999;
   display: flex;
   gap: 1.5em;
   font-size: var(--small);
   line-height: 1.75;
 }
-/* Scattered / Arranged (shows the current layout; click to switch) and Shuffle */
+
 .inv-view, .inv-shuffle {
   padding: 0;
   font: inherit;
@@ -498,12 +454,10 @@ ol { list-style: none; }
 }
 .inv-view:hover, .inv-shuffle:hover { color: var(--ink); text-decoration: underline; }
 
-/* items glide to their new spots when shuffled */
 .inv-board.is-shuffling .inv-item { transition: left .7s cubic-bezier(.2, .7, .2, 1), top .7s cubic-bezier(.2, .7, .2, 1); }
 .inv-item:not(.inv-quote) { cursor: zoom-in; }
 .inv-item.is-dragging { cursor: grabbing; }
 
-/* large view (viewer.js): works galleries + inventory */
 .viewer {
   position: fixed;
   inset: 0;
@@ -580,11 +534,10 @@ ol { list-style: none; }
   margin-bottom: 22px;
 }
 
-/* the board: items are placed by inventory.js in % of its size */
 .inv-board {
   grid-column: 3 / -1;
   position: relative;
-  margin: var(--top) 0 64px; /* leaves the bottom line free for Shuffle */
+  margin: var(--top) 0 64px;
 }
 
 .inv-item {
@@ -608,10 +561,6 @@ ol { list-style: none; }
   line-height: 1.35;
 }
 
-/* ---------- small screens ---------- */
-
-/* on phones the columns stack, so the page scrolls normally again and only
-   the header (bar + line) stays pinned at the top */
 @media (max-width: 900px) {
   :root { --gutter: 16px; --cols: 1fr; --top: 28px; }
   body { height: auto; display: block; overflow: visible; }
@@ -629,7 +578,6 @@ ol { list-style: none; }
   .site-rules span:nth-child(n) { grid-column: 1; }
   .site-rules span:nth-child(n + 2) { display: none; }
 
-  /* phones: the slideshow sits in the middle of the screen */
   .landing-main { padding: 24px var(--gutter) 40px; display: flex; flex-direction: column; justify-content: center; min-height: calc(100svh - 64px); }
   .landing-main { --feature-h: 56svh; }
   .feature-row { grid-template-columns: 44px 1fr 44px; }
@@ -641,13 +589,12 @@ ol { list-style: none; }
   .works-page > .scroll-area { padding-bottom: 0; }
   .col-head { min-height: 0; margin-bottom: 24px; }
   .works-list-col { margin-bottom: 40px; }
-  /* phones, from the mockup: more air above "Works / All works" and between it and the list */
+
   .works-page > .works-list-col { padding-top: calc(var(--top) + 40px); }
   .works-list-col .col-head { margin-bottom: 104px; }
   .works-list-col.list-collapsed .col-head { margin-bottom: 0; }
   .works-text-col { margin-bottom: 40px; }
-  /* footnotes come after the pictures: the text column opens up so its
-     parts can be ordered around the gallery */
+
   .works-page { display: flex; flex-direction: column; }
   .works-page > *, .works-text-col > * { min-width: 0; max-width: 100%; }
   .works-text-col:not([hidden]) { display: contents; }
@@ -657,7 +604,6 @@ ol { list-style: none; }
   .works-images { order: 4; }
   .works-text-col .work-notes { order: 5; margin-top: 40px; }
 
-  /* while a project is open, the list folds up to its "Works" heading */
   .works-list-col.list-collapsed .works-list { display: none; }
   .works-list-col.list-collapsed { margin-bottom: 8px; }
   .works-images { gap: 12px; }
@@ -668,8 +614,7 @@ ol { list-style: none; }
   .info-tabs a + a { margin-top: 0; }
   .info-rows { display: block; padding: 40px 0 0; }
   .info-row { display: block; }
-  /* phones: everything aligned left and stacked — section name, then the
-     small label, then its content (small indents inside entries stay) */
+
   .info-label { margin-bottom: 16px; text-decoration: underline; }
   .info-label:empty { display: none; }
   .info-body { display: block; padding-bottom: 32px; }
@@ -681,12 +626,12 @@ ol { list-style: none; }
   .info-row.is-section:not(:first-child) > .info-body { margin-top: 0; }
   .info-page { display: flex; flex-direction: column; }
   .info-side { display: contents; }
-  /* inventory on phones: the items stack loosely, no dragging */
+
   .inv-page { display: flex; flex-direction: column; padding-bottom: 40px; }
   .inv-side { display: contents; }
   .inv-label { order: 1; padding-top: var(--top); }
   .inv-tools { position: static; order: 2; align-self: flex-end; margin: -24px 0 32px; }
-  .inv-view { display: none; } /* phones: one layout only, no switch */
+  .inv-view { display: none; }
   .inv-board { order: 2; display: flex; flex-direction: column; gap: 40px; margin: 32px 0 48px; }
   .inv-notes { order: 3; margin-top: 0; }
   .inv-item { position: static; cursor: auto; touch-action: auto; width: min(100%, 78%) !important; }
@@ -699,11 +644,6 @@ ol { list-style: none; }
   .info-note { order: 3; padding-top: 0; margin-top: 48px; }
 }
 
-/* ---------- inventory, Arranged view: rows of three (arranged.js) ----------
-   Each row is three pictures side by side, tops aligned, each at its own
-   shape; wider pictures take a wider share. Numbers centred underneath.
-   Spacing: --st-gap between pictures, --st-row-gap between rows. */
-
 .st-grid {
   --st-gap: 8px;
   --st-row-gap: 96px;
@@ -711,7 +651,7 @@ ol { list-style: none; }
   display: flex;
   flex-direction: column;
   gap: var(--st-row-gap);
-  padding: var(--top) 0 88px;  /* the bottom stays clear of Shuffle */
+  padding: var(--top) 0 88px;
 }
 .st-row { display: flex; align-items: flex-start; gap: var(--st-gap); }
 
@@ -728,7 +668,7 @@ ol { list-style: none; }
 }
 .st-cell[role="button"]:hover .st-media img,
 .st-cell[role="button"]:hover .st-media video { opacity: .85; }
-.st-cutout .st-media { padding: 0 18%; }  /* the cut-out figure floats a little smaller */
+.st-cutout .st-media { padding: 0 18%; }
 
 .st-quote blockquote {
   aspect-ratio: 4 / 3;
@@ -748,8 +688,6 @@ ol { list-style: none; }
   white-space: pre-wrap;
 }
 
-/* phones: the earlier loose stack — pictures at their own shape,
-   alternating left and right, numbers underneath */
 @media (max-width: 900px) {
   .st-grid { order: 2; gap: 40px; padding: 32px 0 48px; }
   .st-row { display: contents; }
@@ -763,12 +701,9 @@ ol { list-style: none; }
   .st-cell figcaption { text-align: left; }
 }
 
-/* manual line breaks: write \n inside the text in info-data.js / works-data.js
-   to start a new line ("\n\n" leaves an empty line between) */
 .info-intro, .info-invite, .info-lines, .info-desc, .info-heading,
 .work-intro, .work-concept, .work-reflect, .work-details { white-space: pre-line; }
 
-/* process slideshow under the gallery (work.process in works-data.js) */
 .process-show { grid-column: 1 / -1; margin-top: 56px; }
 .process-head { margin-bottom: 12px; color: var(--soft); }
 .process-stage { display: block; width: 100%; padding: 0; border: 0; background: #000; cursor: zoom-in; aspect-ratio: 16 / 9; }
@@ -783,17 +718,14 @@ ol { list-style: none; }
 .process-thumb img { display: block; width: 100%; height: auto; }
 @media (max-width: 900px) { .process-thumb { flex-basis: calc((100% - 6px * 4) / 5); } }
 
-/* inventory: a taller board that scrolls,
-   the label + footnotes stay put on the left, Shuffle stays in the corner */
 @media (min-width: 901px) {
   .inv-page.is-scroll { overflow-y: auto; grid-template-rows: auto; align-items: start; scrollbar-width: none; }
   .inv-page.is-scroll::-webkit-scrollbar { display: none; }
   .inv-page.is-scroll .inv-side { position: sticky; top: 0; height: var(--page-h, 80vh); }
-  .inv-page.is-scroll .inv-board { height: 260vh; } /* taller board for more items (positions are % of this) */
+  .inv-page.is-scroll .inv-board { height: 260vh; }
   .inv-page.is-scroll .inv-tools { position: fixed; }
 }
 
-/* footnote markers in the work text ([^1] in works-data.js) */
 .fn-ref {
   font: inherit;
   font-size: .8em;
@@ -809,9 +741,6 @@ sup { line-height: 0; }
 @keyframes fn-flash { from { color: var(--ink); } to { color: var(--soft); } }
 .work-notes li.is-flash { animation: fn-flash 1.6s ease-out; }
 
-
-/* works: while the "Works" menu is open, the project's text and pictures
-   fade away so nothing distracts from choosing (they come back on close) */
 .works-text-col > *, .works-images { transition: opacity .25s, visibility .25s; }
 .works-page:has(.cat-open) .works-text-col > *,
 .works-page:has(.cat-open) .works-images { opacity: 0; visibility: hidden; }
@@ -819,4 +748,3 @@ sup { line-height: 0; }
   .works-page:has(.cat-open) .works-text-col > *,
   .works-page:has(.cat-open) .works-images { display: none; }
 }
-

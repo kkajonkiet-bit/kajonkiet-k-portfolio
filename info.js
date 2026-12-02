@@ -1,8 +1,3 @@
-// Info page: one continuous page (content in info-data.js).
-//   left column    "Info"
-//   middle column  section names (About, Education, Skills … Experience)
-//   right column   a small column for years / sub-labels, content beside it
-// info.html#experience jumps straight to Experience.
 const tabs = document.getElementById("info-tabs");
 const rowsEl = document.getElementById("info-rows");
 const note = document.getElementById("info-note");
@@ -15,10 +10,6 @@ const el = (tag, cls, text) => {
   return e;
 };
 
-// Experience text can use two small marks:
-//   *words*          → italic
-//   [title](slug)    → link to a project on the works page (works.html#slug);
-//                      a full address (https://…) links there instead
 function rich(text) {
   const frag = document.createDocumentFragment();
   const re = /\*([^*]+)\*|\[([^\]]+)\]\(([^)]+)\)/g;
@@ -47,8 +38,6 @@ function block(cls, lines) {
   return p;
 }
 
-// one block = middle-column label (may be empty) + right column
-// (small label column + content). `full` lets the content use the whole width.
 function blockRow(mid, sub, content, { full = false, section = false, id } = {}) {
   const wrap = el("section", "info-row");
   if (section) wrap.classList.add("is-section");
@@ -65,7 +54,7 @@ function blockRow(mid, sub, content, { full = false, section = false, id } = {})
 function entryEl(entry) {
   const item = el("div", "info-entry");
   if (entry.heading) item.append(el("p", "info-heading", entry.heading));
-  if (entry.venue) item.append(el("p", "info-venue", entry.venue)); // grey, right under the heading
+  if (entry.venue) item.append(el("p", "info-venue", entry.venue));
   if (entry.lines?.length) item.append(block("info-lines", entry.lines));
   if (entry.text?.length) item.append(block("info-desc", entry.text));
   return item;
@@ -83,7 +72,7 @@ function render() {
         box.append(contactTpl.content.cloneNode(true));
         out.push(blockRow(row.label, "", box, { full: true, section: true, id: r ? null : key }));
       } else if (key === "experience") {
-        // middle column says "Experience" once; the years go in the small column
+
         const list = el("div");
         row.entries.forEach((e) => list.append(entryEl(e)));
         out.push(blockRow(r ? "" : part.title, row.label, list, { section: !r, id: r ? null : key }));

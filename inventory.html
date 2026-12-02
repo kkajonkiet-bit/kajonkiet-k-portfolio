@@ -4,20 +4,16 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Inventory — Kajonkiet Khamsuk</title>
-  <!-- tab icon: ขจร in Thongterm Light on white (assets/icon) -->
   <link rel="icon" type="image/png" sizes="32x32" href="assets/icon/favicon-32.png">
   <link rel="icon" type="image/png" sizes="48x48" href="assets/icon/favicon-48.png">
   <link rel="apple-touch-icon" href="assets/icon/apple-touch-icon.png">
-  <!-- Adobe Fonts kit: Times New Roman (English) + Thongterm (Thai) -->
   <link rel="stylesheet" href="https://use.typekit.net/rfq2vyh.css">
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
-  <!-- ===== shared header (same on every page; mark the current page with aria-current) ===== -->
   <header class="site-head" id="site-head">
     <div class="site-bar">
       <button class="site-name" type="button" aria-expanded="false" aria-controls="site-menu">Kajonkiet Khamsuk</button>
-      <!-- top right: opens note.txt, a plain text note, in a new tab -->
       <a class="slashes" href="note.txt" target="_blank" rel="noopener" aria-label="A note (opens in a new tab)">////////////////////////</a>
     </div>
 
@@ -40,22 +36,16 @@
 
     <div class="site-rules" aria-hidden="true"><span></span><span></span><span></span></div>
   </header>
-  <!-- ===== /shared header ===== -->
 
   <main class="inv-page">
-    <!-- column 1: page label, footnotes at the bottom -->
     <aside class="inv-side">
       <p class="inv-label">Inventory</p>
       <ol class="inv-notes" id="inv-notes"></ol>
     </aside>
 
-    <!-- columns 2 + 3: the board of draggable items (from inventory-data.js) -->
     <section class="inv-board" id="inv-board" aria-label="Personal inventory, items can be dragged"></section>
-    <!-- columns 2 + 3, Arranged view: rows of three (arranged.js) -->
     <section class="st-grid" id="st-grid" aria-label="Personal inventory, in rows of three" hidden></section>
 
-    <!-- bottom right: new random arrangement -->
-    <!-- bottom right: switch layout (arranged.js), new random arrangement -->
     <div class="inv-tools">
       <button class="inv-view" id="inv-view" type="button" aria-label="Switch layout">Arranged</button>
       <button class="inv-shuffle" id="inv-shuffle" type="button">Shuffle ↻</button>

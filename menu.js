@@ -1,6 +1,3 @@
-// Shared site header: clicking the name opens / closes the dropdown.
-// It also closes on Esc, or when clicking anywhere outside the header.
-// The header never moves: the page below it scrolls inside its own columns.
 const head = document.getElementById("site-head");
 const nameBtn = head.querySelector(".site-name");
 
@@ -22,8 +19,6 @@ document.addEventListener("click", (e) => {
   if (!head.contains(e.target)) setOpen(false);
 });
 
-// ---- the "////" in the top right: now a plain link to note.txt.
-//      (The old random-fact effect below only runs if it is a <button> again.) ----
 const slashes = head.querySelector(".slashes");
 const SLASHES = slashes.textContent;
 const NOISE = "/\\|_-";
@@ -31,7 +26,6 @@ const calm = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 let lastFact = -1;
 let anim = null;
 
-// morph the current text into `to`, left to right, scrambling on the way
 function morph(to, done) {
   cancelAnimationFrame(anim);
   const from = slashes.textContent;
@@ -43,7 +37,7 @@ function morph(to, done) {
     const t = Math.min(1, (now - start) / dur);
     let out = "";
     for (let i = 0; i < len; i++) {
-      const at = i / len; // when this letter settles
+      const at = i / len;
       if (t >= at + 0.25) out += b[i];
       else if (t >= at) out += NOISE[Math.floor(Math.random() * NOISE.length)];
       else out += a[i];
@@ -70,14 +64,11 @@ if (slashes && slashes.tagName === "BUTTON" && typeof FACTS !== "undefined" && F
   });
 }
 
-// ---- phone number: a click copies it instead of starting a call ----
-// Works for every tel: link (the menu's "tel" and the number on Info).
-// The link briefly reads "copied" (or shows the number if copying is blocked).
 document.addEventListener("click", (e) => {
   const link = e.target.closest('a[href^="tel:"]');
   if (!link) return;
   e.preventDefault();
-  // what gets copied: the link's data-copy, or the number in its href
+
   const number = link.dataset.copy || link.getAttribute("href").slice(4);
   const label = link.dataset.label || link.textContent;
   link.dataset.label = label;
@@ -89,6 +80,6 @@ document.addEventListener("click", (e) => {
   if (navigator.clipboard?.writeText) {
     navigator.clipboard.writeText(number).then(() => show("copied"), () => show(number));
   } else {
-    show(number); // older browsers: at least show the number to copy by hand
+    show(number);
   }
 });

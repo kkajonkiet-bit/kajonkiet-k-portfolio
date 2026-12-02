@@ -1,9 +1,3 @@
-// Large view, shared by the works galleries and the inventory board.
-//   openViewer(items, index)
-//   items: [{ src, video (true for a clip), alt, caption }]
-// Shows items[index] big on a white screen, with its caption underneath.
-// Close: click anywhere, the Close button or Esc. With several items,
-// the left / right arrow keys step through them.
 const viewer = document.createElement("div");
 viewer.className = "viewer";
 viewer.hidden = true;
@@ -30,7 +24,7 @@ function stepViewer(step) {
 }
 viewer.querySelector(".viewer-prev").addEventListener("click", (e) => { e.stopPropagation(); stepViewer(-1); });
 viewer.querySelector(".viewer-next").addEventListener("click", (e) => { e.stopPropagation(); stepViewer(1); });
-// phones: swipe left / right to step
+
 let swipeX = null;
 viewer.addEventListener("touchstart", (e) => { swipeX = e.touches[0].clientX; }, { passive: true });
 viewer.addEventListener("touchend", (e) => {
@@ -47,7 +41,7 @@ function showViewerItem() {
     media = document.createElement("video");
     media.src = item.src;
     media.muted = media.loop = media.autoplay = media.playsInline = true;
-    media.controls = true; // lets people turn the sound on
+    media.controls = true;
     media.addEventListener("click", (e) => e.stopPropagation());
     if (item.alt) media.setAttribute("aria-label", item.alt);
   } else {
@@ -77,12 +71,12 @@ function openViewer(items, index = 0) {
 function closeViewer() {
   if (viewer.hidden) return;
   viewer.hidden = true;
-  viewerBody.replaceChildren(); // stops a playing video
+  viewerBody.replaceChildren();
   viewerOpener?.focus?.({ preventScroll: true });
 }
 
 viewer.addEventListener("click", () => {
-  if (viewer.dataset.swiped) { delete viewer.dataset.swiped; return; } // a swipe isn't a close
+  if (viewer.dataset.swiped) { delete viewer.dataset.swiped; return; }
   closeViewer();
 });
 document.addEventListener("keydown", (e) => {

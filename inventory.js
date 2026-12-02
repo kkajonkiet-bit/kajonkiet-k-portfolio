@@ -1,7 +1,3 @@
-// Inventory page: a board of loose items (from inventory-data.js) that
-// visitors can drag around. Positions are kept in % of the board, so the
-// arrangement scales with the window. Nothing is saved: a reload restores
-// the starting layout. On phones the items simply stack (no dragging).
 const board = document.getElementById("inv-board");
 const noteList = document.getElementById("inv-notes");
 const phone = window.matchMedia("(max-width: 900px)");
@@ -35,7 +31,7 @@ function build(item) {
     frame.className = item.src ? "inv-media" : "inv-media frame x";
     if (!item.src) frame.style.aspectRatio = item.ratio || "4 / 3";
     if (item.type === "video") {
-      // a silent looping clip, like a moving photo
+
       const v = document.createElement("video");
       v.src = item.src;
       v.muted = v.loop = v.autoplay = v.playsInline = true;
@@ -66,7 +62,6 @@ function build(item) {
   return el;
 }
 
-// keep an item inside the board, then position it from its stored %
 function place(el) {
   if (phone.matches) return;
   const bw = board.clientWidth, bh = board.clientHeight;
@@ -78,8 +73,6 @@ function place(el) {
   el.style.top = `${el.dataset.y}%`;
 }
 
-// The board is taller than the screen and scrolls (height set in style.css,
-// .inv-page.is-scroll .inv-board); items keep their % positions.
 {
   const page = document.querySelector(".inv-page");
   page.classList.add("is-scroll");
@@ -95,7 +88,6 @@ placeAll();
 window.addEventListener("resize", placeAll);
 phone.addEventListener("change", placeAll);
 
-// ---- dragging (mouse, pen and touch on desktop-sized screens) ----
 let drag = null;
 
 board.addEventListener("pointerdown", (e) => {
@@ -117,7 +109,6 @@ board.addEventListener("pointermove", (e) => {
   place(drag.el);
 });
 
-// a click (not a drag): open the item's link, or show the picture large
 function activate(el) {
   if (el.dataset.link) window.open(el.dataset.link, "_blank", "noopener");
   else openItem(el);
@@ -133,13 +124,11 @@ function endDrag(e) {
 board.addEventListener("pointerup", endDrag);
 board.addEventListener("pointercancel", endDrag);
 
-// phones: no dragging, so a tap does the same
 board.addEventListener("click", (e) => {
   const el = e.target.closest(".inv-item");
   if (el && phone.matches) activate(el);
 });
 
-// keyboard: arrows move the focused item (Shift = bigger steps), Enter opens it
 board.addEventListener("keydown", (e) => {
   const el = e.target.closest(".inv-item");
   if (!el) return;
@@ -157,10 +146,9 @@ board.addEventListener("keydown", (e) => {
   place(el);
 });
 
-// ---- large view (viewer.js) ----
 function openItem(el) {
   const media = el.querySelector(".inv-media img, .inv-media video");
-  if (!media) return; // quotes and empty placeholders stay as they are
+  if (!media) return;
   const caption = el.querySelector("figcaption");
   openViewer([{
     src: media.currentSrc || media.src,
@@ -170,9 +158,6 @@ function openItem(el) {
   }]);
 }
 
-// ---- shuffle: a new random arrangement ----
-// Desktop: every item gets a new random spot, chosen to overlap the others
-// as little as possible. Phones: the stacked order is shuffled instead.
 const shuffleBtn = document.getElementById("inv-shuffle");
 
 function shuffled(list) {
