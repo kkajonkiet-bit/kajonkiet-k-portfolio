@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Kajonkiet Khamsuk — CV</title>
+  <!--
+    CV source. It is built from the same data as the website
+    (info-data.js and works-data.js), so after editing those files the
+    PDF can be regenerated from this page (print to PDF, A4).
+    Placeholder text ("Lorem ipsum…") is left out automatically.
+  -->
+  <!-- Adobe Fonts kit: Times New Roman (English) + Thongterm (Thai) -->
+  <link rel="stylesheet" href="https://use.typekit.net/rfq2vyh.css">
+  <style>
+    @page { size: A4; margin: 14mm 17mm 12mm; }
+    :root { --ink: #333; --soft: #8a8a8a; --rule: #b4b4b4; }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font: 8.7pt/1.24 "times-new-roman", Times, "Times New Roman", "thongterm", serif; color: var(--ink); background: white; }
+    a { color: inherit; text-decoration: none; }
+
+    header { display: grid; grid-template-columns: 34mm 1fr; column-gap: 8mm; padding-bottom: 4.5mm; border-bottom: 0.5pt solid var(--rule); }
+    .name { grid-column: 1 / -1; font-size: 13pt; display: flex; justify-content: space-between; align-items: baseline; }
+    .born { color: var(--soft); }
+    .contact { font-size: 9pt; color: var(--soft); }
+    .statement { grid-column: 2; margin-top: 4.5mm; }
+
+    section { display: grid; grid-template-columns: 34mm 1fr; column-gap: 8mm; padding: 3.6mm 0; border-bottom: 0.5pt solid var(--rule); }
+    section:last-of-type { border-bottom: 0; }
+    h2 { font: inherit; }
+    .rows { display: grid; row-gap: 3mm; }
+    .row { display: grid; grid-template-columns: 21mm 1fr; column-gap: 4mm; break-inside: avoid; }
+    .year { color: var(--soft); }
+    .entries { display: grid; row-gap: 1.9mm; }
+    .entry { break-inside: avoid; }
+    .venue { color: var(--soft); }
+    .desc { margin-top: 0.6mm; padding-left: 5mm; }
+    .lines { padding-left: 5mm; }
+
+    .works { display: grid; row-gap: 0.2mm; }
+    .work { display: grid; grid-template-columns: 21mm 1fr; column-gap: 4mm; }
+    .work .details { color: var(--soft); font-style: italic; }
+
+    footer { margin-top: 6mm; color: var(--soft); font-size: 8.4pt; }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="name"><p>Kajonkiet Khamsuk <span class="born">(Thailand, 2005)</span></p>
+    <p class="contact">
+      <a href="mailto:kajonkiet.k@commde.com">kajonkiet.k@commde.com</a> &nbsp;·&nbsp;
+      <a href="tel:+66959464747">+66 95 946 4747</a> &nbsp;·&nbsp; Bangkok, Thailand
+    </p></div>
+    <p class="statement" id="statement"></p>
+  </header>
+
+  <section>
+    <h2>Education</h2>
+    <div class="rows" id="education"></div>
+  </section>
+
+  <section>
+    <h2>Experience</h2>
+    <div class="rows" id="experience"></div>
+  </section>
+
+  <section>
+    <h2>Selected Works</h2>
+    <div class="works" id="works"></div>
+  </section>
+
+  <script src="../info-data.js"></script>
+  <script src="../works-data.js"></script>
+  <script>
+    const el = (tag, cls, text) => {
+      const e = document.createElement(tag);
+      if (cls) e.className = cls;
+      if (text != null) e.textContent = text;
+      return e;
+    };
+    const isPlaceholder = (t) => /lorem ipsum/i.test(t || "");
+    // same marks as the website: *italic*, [title](slug) → plain title in the CV
+    function rich(text) {
+      const frag = document.createDocumentFragment();
+      const re = /\*([^*]+)\*|\[([^\]]+)\]\(([^)]+)\)/g;
+      let last = 0, m;
+      while ((m = re.exec(text))) {
+        frag.append(text.slice(last, m.index));
+        frag.append(m[1] ? el("em", null, m[1]) : m[2]);
+        last = re.lastIndex;
+      }
+      frag.append(text.slice(last));
+      return frag;
+    }
+    const tidy = (h) => h.replace(/,\s*\(/g, " (");
+    const about = Object.fromEntries(INFO.about.rows.map((r) => [r.label, r]));
+    const introRow = INFO.about.rows.find((r) => r.intro);
+
+    document.getElementById("statement").textContent = introRow.intro.text;
+
+    document.getElementById("education").append(...about.Education.entries.map((e) => {
+      const row = el("div", "row");
+      row.append(el("p", "year", e.label || ""));
+      const box = el("div");
+      box.append(el("p", null, e.heading || ""));
+      box.append(el("p", "venue", (e.venue || "").replace(/\n/g, " ")));
+      row.append(box);
+      return row;
+    }));
+
+    document.getElementById("experience").append(...INFO.experience.rows.map((r) => {
+      const row = el("div", "row");
+      row.append(el("p", "year", r.label));
+      const list = el("div", "entries");
+      r.entries.forEach((e) => {
+        const item = el("div", "entry");
+        item.append(el("p", null, tidy(e.heading)));
+        if (e.venue) item.append(el("p", "venue", e.venue));
+        if (e.text?.length) {
+          const d = el("p", "desc");
+          e.text.forEach((t, i) => { if (i) d.append(document.createElement("br")); d.append(rich(t)); });
+          item.append(d);
+        }
+        list.append(item);
+      });
+      row.append(list);
+      return row;
+    }));
+
+    document.getElementById("works").append(...WORKS
+      .filter((w) => !isPlaceholder(w.details) && !isPlaceholder(w.intro))
+      .map((w) => {
+        const row = el("div", "work");
+        row.append(el("p", "year", w.year));
+        const p = el("p");
+        p.append(w.title, " ");
+        if (w.details) p.append(el("span", "details", w.details));
+        row.append(p);
+        return row;
+      }));
+  </script>
+</body>
+</html>

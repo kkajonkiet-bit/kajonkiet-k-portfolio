@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Works — Kajonkiet Khamsuk</title>
+  <!-- Adobe Fonts kit: Times New Roman (English) + Thongterm (Thai) -->
+  <link rel="stylesheet" href="https://use.typekit.net/rfq2vyh.css">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <!-- ===== shared header (same on every page; mark the current page with aria-current) ===== -->
+  <header class="site-head" id="site-head">
+    <div class="site-bar">
+      <button class="site-name" type="button" aria-expanded="false" aria-controls="site-menu">Kajonkiet Khamsuk</button>
+      <!-- top right: opens note.txt, a plain text note, in a new tab -->
+      <a class="slashes" href="note.txt" target="_blank" rel="noopener" aria-label="A note (opens in a new tab)">////////////////////////</a>
+    </div>
+
+    <div class="site-menu" id="site-menu">
+      <div class="site-menu-inner">
+        <nav class="site-nav" aria-label="Site">
+          <a href="index.html">home</a>
+          <a href="works.html" aria-current="page">works</a>
+          <a href="inventory.html">inventory</a>
+          <a href="info.html">info</a>
+        </nav>
+        <div class="site-about">
+          <p><span class="site-about-name">Kajonkiet Khamsuk (Thailand, 2005)</span>A designer working with printed matter, publications, photography and curation, drawn to subtle and poetic ways of revealing the stories within images, materials and information.</p>
+          <p class="site-contact">
+            <a href="tel:+66959464747">tel</a>, <a href="mailto:kajonkiet.k@commde.com">mail</a>, <a href="https://www.instagram.com/kjon.6316/" target="_blank" rel="noopener">insta</a>, <a href="cv/Kajonkiet-Khamsuk-CV.pdf" download>cv</a>
+          </p>
+        </div>
+      </div>
+    </div>
+
+    <div class="site-rules" aria-hidden="true"><span></span><span></span><span></span></div>
+  </header>
+  <!-- ===== /shared header ===== -->
+
+  <main class="works-page">
+    <!-- column 1: list of works (filled from works-data.js) -->
+    <aside class="works-list-col scroll-area">
+      <!-- "Works" opens a dropdown of categories that filters the list
+           (on phones it also unfolds the list while a project is open) -->
+      <div class="col-head">
+        <button class="cat-toggle" id="cat-toggle" type="button" aria-expanded="false" aria-controls="cat-menu">Works<span id="cat-label"></span></button>
+        <div class="cat-drop"><ul class="cat-menu" id="cat-menu" aria-label="Filter works by category"></ul></div>
+      </div>
+      <ol class="works-list" id="works-list"></ol>
+      <p class="works-copy">© 2026 Kajonkiet Khamsuk, All Rights Reserved.</p>
+    </aside>
+
+    <!-- column 2: the selected project's name and text -->
+    <article class="works-text-col scroll-area" id="work-text" aria-live="polite" hidden>
+      <div class="col-head">
+        <p class="work-name"></p>
+        <p class="work-details"></p>
+      </div>
+      <div class="work-body">
+        <p class="work-intro"></p>
+        <p class="work-concept"></p>
+        <p class="work-reflect"></p>
+      </div>
+      <ol class="work-notes"></ol>
+    </article>
+
+    <!-- column 3: the selected project's images -->
+    <section class="works-images scroll-area" id="work-images" aria-label="Project images" hidden></section>
+  </main>
+
+  <script src="facts-data.js"></script>
+  <script src="menu.js"></script>
+  <script src="works-data.js"></script>
+  <script src="viewer.js"></script>
+  <script src="works.js"></script>
+</body>
+</html>

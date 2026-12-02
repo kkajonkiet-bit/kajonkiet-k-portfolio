@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600">
+  <rect width="800" height="600" fill="#e9e6df"/>
+  <path d="M0 0L800 600M800 0L0 600" stroke="#bdbdbd" stroke-width="1"/>
+  <text x="32" y="64" font-family="Times New Roman, serif" font-size="40" fill="#555">11</text>
+  <text x="32" y="568" font-family="Times New Roman, serif" font-size="22" fill="#555">Work title 11, 2026</text>
+</svg>
