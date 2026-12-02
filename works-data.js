@@ -68,8 +68,8 @@ const WORKS = [
     ],
     images: [
       { src: "assets/works/a-cave-within-a-cave/02.jpg", alt: "Two black thorn sculptures rising from a plinth on a metal mesh base", size: "half" },
-      { video: "assets/works/a-cave-within-a-cave/video.mp4", poster: "assets/works/a-cave-within-a-cave/video-poster.jpg", alt: "Video of the installation: the thorns and their gold strands up close", size: "full" },
       { src: "assets/works/a-cave-within-a-cave/03.jpg", alt: "Close-up of a thorn with its opened side showing gold strands inside", size: "half" },
+      { video: "assets/works/a-cave-within-a-cave/video.mp4", poster: "assets/works/a-cave-within-a-cave/video-poster.jpg", alt: "Video of the installation: the thorns and their gold strands up close", size: "full" },
       { src: "assets/works/a-cave-within-a-cave/01.jpg", alt: "Overhead view of the installation: black thorns on plywood plinths, with two visitors", size: "full" },
       { src: "assets/works/a-cave-within-a-cave/06.jpg", alt: "Close-up of gold strands crossing the thorn's black texture", size: "full" },
       { src: "assets/works/a-cave-within-a-cave/07.jpg", alt: "Glossy black surface of a thorn tip", size: "full" },
