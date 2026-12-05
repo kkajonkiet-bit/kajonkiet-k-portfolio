@@ -1,5 +1,6 @@
 const FEATURED = [
   { slug: "a-cave-within-a-cave", src: "assets/works/a-cave-within-a-cave/02.jpg" },
+  { slug: "ayu-khai-khong-kan-ro", src: "assets/works/ayu-khai-khong-kan-ro/01.jpg" },
   { slug: "passage-of-ruamsarn", src: "assets/works/passage-of-ruamsarn/02.jpg" },
   { slug: "the-woody-blueprint", src: "assets/works/the-woody-blueprint/02.jpg" },
   { slug: "maa-la", src: "assets/works/maa-la/03.jpg" },

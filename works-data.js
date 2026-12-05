@@ -11,7 +11,7 @@ const WORKS = [
     slug: "ayu-khai-khong-kan-ro",
     title: "อายุขัยของการรอคอย",
     year: 2026,
-    categories: ["Printed Matters"],
+    categories: ["Printed Matters", "Display Design"],
     details: "Time-based Printed Matter / Printer Performance",
     intro: "Inspired by stories of lovers separated from one another, the work explores the duration and limits of waiting for someone, through the perspective of a person writing a one-sided letter with no certainty of when it will end.",
     concept: "Presented as a time-based printed matter and a printer performance, the letter is produced continuously through a receipt printer. The narrative unfolds over time, testing how long an expression of longing can sustain itself.",
