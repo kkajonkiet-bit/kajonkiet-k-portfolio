@@ -173,8 +173,14 @@ function render(work) {
       const v = document.createElement("video");
       v.src = img.video;
       if (img.poster) v.poster = img.poster;
-      v.controls = v.playsInline = true;
-      v.preload = "none";
+      v.playsInline = true;
+      if (img.loop) {
+        v.muted = v.loop = v.autoplay = true;
+        v.preload = "auto";
+      } else {
+        v.controls = true;
+        v.preload = "none";
+      }
       v.setAttribute("aria-label", img.alt || `${work.title} (video)`);
       v.style.cssText = "display:block;width:100%;height:auto;background:#000";
       frame.style.aspectRatio = "";

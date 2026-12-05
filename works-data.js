@@ -8,6 +8,29 @@ const CATEGORIES = ["Printed Matters", "Visual Design", "Display Design", "Colla
 
 const WORKS = [
   {
+    slug: "ayu-khai-khong-kan-ro",
+    title: "อายุขัยของการรอคอย",
+    year: 2026,
+    categories: ["Printed Matters"],
+    details: "Time-based Printed Matter / Printer Performance",
+    intro: "Inspired by stories of lovers separated from one another, the work explores the duration and limits of waiting for someone, through the perspective of a person writing a one-sided letter with no certainty of when it will end.",
+    concept: "Presented as a time-based printed matter and a printer performance, the letter is produced continuously through a receipt printer. The narrative unfolds over time, testing how long an expression of longing can sustain itself.",
+    reflect: "I chose the receipt format for its ability to produce an ongoing, seemingly endless stream of print, continuing until the paper runs out or the machine can no longer operate. Its narrow width creates an intimate reading experience that invites viewers to come closer, while the gradual fading of the print reflects the passage of time. Through the printer's continuous operation, devotion becomes a physical act of persistence, and the lifespan of waiting is measured by the machine's own endurance.",
+    notes: ["Displayed at CommDe, Lert Urasayanandana Building, Third Floor"],
+    images: [
+      { src: "assets/works/ayu-khai-khong-kan-ro/01.jpg", alt: "A hand holding up the printed receipt roll against greenery", size: "full" },
+      { video: "assets/works/ayu-khai-khong-kan-ro/clip01.mp4", poster: "assets/works/ayu-khai-khong-kan-ro/clip01.jpg", loop: true, alt: "The roll of day-by-day lines feeding out", size: "full" },
+      { src: "assets/works/ayu-khai-khong-kan-ro/02.jpg", alt: "The receipt roll laid along a ledge", size: "half" },
+      { src: "assets/works/ayu-khai-khong-kan-ro/03.jpg", alt: "The roll stretched along a railing", size: "half" },
+      { video: "assets/works/ayu-khai-khong-kan-ro/clip03.mp4", poster: "assets/works/ayu-khai-khong-kan-ro/clip03.jpg", loop: true, alt: "The long roll hanging down to the floor", size: "half" },
+      { video: "assets/works/ayu-khai-khong-kan-ro/clip06.mp4", poster: "assets/works/ayu-khai-khong-kan-ro/clip06.jpg", loop: true, alt: "The roll seen from the balcony", size: "half" },
+      { video: "assets/works/ayu-khai-khong-kan-ro/clip02.mp4", poster: "assets/works/ayu-khai-khong-kan-ro/clip02.jpg", loop: true, alt: "Close-up of the printed days on the roll", size: "full" },
+      { video: "assets/works/ayu-khai-khong-kan-ro/clip04.mp4", poster: "assets/works/ayu-khai-khong-kan-ro/clip04.jpg", loop: true, alt: "The paper curling over the printer edge", size: "full" },
+      { src: "assets/works/ayu-khai-khong-kan-ro/04.jpg", alt: "The top of the roll held up to the light", size: "full" },
+      { video: "assets/works/ayu-khai-khong-kan-ro/clip05.mp4", poster: "assets/works/ayu-khai-khong-kan-ro/clip05.jpg", loop: true, alt: "The roll hanging beside the building", size: "full" },
+    ],
+  },
+  {
     slug: "weightless-moments",
     title: "W.M. Weightless Moments",
     year: 2026,
