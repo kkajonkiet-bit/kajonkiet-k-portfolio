@@ -18,8 +18,9 @@ const WORKS = [
     reflect: "I chose the receipt format for its ability to produce an ongoing, seemingly endless stream of print, continuing until the paper runs out or the machine can no longer operate. Its narrow width creates an intimate reading experience that invites viewers to come closer, while the gradual fading of the print reflects the passage of time. Through the printer's continuous operation, devotion becomes a physical act of persistence, and the lifespan of waiting is measured by the machine's own endurance.",
     notes: ["Displayed at CommDe, Lert Urasayanandana Building, Third Floor"],
     images: [
-      { src: "assets/works/ayu-khai-khong-kan-ro/01.jpg", alt: "A hand holding up the printed receipt roll against greenery", size: "full" },
+      { video: "assets/works/ayu-khai-khong-kan-ro/clip05.mp4", poster: "assets/works/ayu-khai-khong-kan-ro/clip05.jpg", loop: true, alt: "The roll hanging beside the building", size: "full" },
       { video: "assets/works/ayu-khai-khong-kan-ro/clip01.mp4", poster: "assets/works/ayu-khai-khong-kan-ro/clip01.jpg", loop: true, alt: "The roll of day-by-day lines feeding out", size: "full" },
+      { src: "assets/works/ayu-khai-khong-kan-ro/01.jpg", alt: "A hand holding up the printed receipt roll against greenery", size: "full" },
       { src: "assets/works/ayu-khai-khong-kan-ro/02.jpg", alt: "The receipt roll laid along a ledge", size: "half" },
       { src: "assets/works/ayu-khai-khong-kan-ro/03.jpg", alt: "The roll stretched along a railing", size: "half" },
       { video: "assets/works/ayu-khai-khong-kan-ro/clip03.mp4", poster: "assets/works/ayu-khai-khong-kan-ro/clip03.jpg", loop: true, alt: "The long roll hanging down to the floor", size: "half" },
@@ -27,7 +28,6 @@ const WORKS = [
       { video: "assets/works/ayu-khai-khong-kan-ro/clip02.mp4", poster: "assets/works/ayu-khai-khong-kan-ro/clip02.jpg", loop: true, alt: "Close-up of the printed days on the roll", size: "full" },
       { video: "assets/works/ayu-khai-khong-kan-ro/clip04.mp4", poster: "assets/works/ayu-khai-khong-kan-ro/clip04.jpg", loop: true, alt: "The paper curling over the printer edge", size: "full" },
       { src: "assets/works/ayu-khai-khong-kan-ro/04.jpg", alt: "The top of the roll held up to the light", size: "full" },
-      { video: "assets/works/ayu-khai-khong-kan-ro/clip05.mp4", poster: "assets/works/ayu-khai-khong-kan-ro/clip05.jpg", loop: true, alt: "The roll hanging beside the building", size: "full" },
     ],
   },
   {
