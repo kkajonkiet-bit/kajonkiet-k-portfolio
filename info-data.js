@@ -11,7 +11,7 @@ const INFO = {
 
         intro: {
           heading: "",
-          text: "My name is Kajonkiet Khamsuk. I am a designer interested in subtle and poetic forms of visual communication. My practice begins with observing, collecting, and exploring the contexts, meanings and relationships between images, materials, and information. Through printed matter, publications, photography, and curatorial practices, I bring these elements together to reveal and extend the stories they hold. I am interested in how their arrangement and interaction can create new meanings and ways of seeing.",
+          text: "Born in 2005 in Thailand, raised in Phuket and based in Bangkok. Kajonkiet Khamsuk is a designer working across printed matter, publications, photography and curatorial practice. Since 2024, Khamsuk has studied Communication Design at Chulalongkorn University. The practice begins with observing and collecting, an inquiry into the contexts and relationships between images, materials and information, which are then brought together to reveal and extend the stories they hold. Moving between independent publications, site-specific installations and community-based projects, the work emerges from a balance between careful arrangement and an openness to what each encounter and collaboration brings, drawn to subtle and poetic forms that create new meanings and ways of seeing.",
 
           invite: "If you are interested in collaborating or commissioning, you can contact me directly through the options below. See you along the way.",
         },
